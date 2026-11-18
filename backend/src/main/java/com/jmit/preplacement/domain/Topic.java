@@ -38,6 +38,13 @@ public class Topic {
     @Column(nullable = false)
     private int sortOrder;
 
+    /**
+     * True for exam-preparation topics (GATE, banking, government exams). They are practised like any other topic
+     * but are left out of the placement readiness score, the weakest-topic suggestion and the department averages.
+     */
+    @Column(name = "exam_prep", nullable = false, columnDefinition = "boolean default false")
+    private boolean examPrep;
+
     /** The one department this topic is for. Null means it is shared by every department. */
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "department_id")
@@ -66,6 +73,8 @@ public class Topic {
     public void setNotes(String notes) { this.notes = notes; }
     public String getHandout() { return handout; }
     public void setHandout(String handout) { this.handout = handout; }
+    public boolean isExamPrep() { return examPrep; }
+    public void setExamPrep(boolean examPrep) { this.examPrep = examPrep; }
     public int getSortOrder() { return sortOrder; }
     public void setSortOrder(int sortOrder) { this.sortOrder = sortOrder; }
 }

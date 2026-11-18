@@ -11,7 +11,8 @@ public final class ProgressDtos {
     private ProgressDtos() { }
 
     /** latestPercent is null when the student has not tried the topic yet. */
-    public record TopicProgress(Long topicId, String code, String name, Track track, Integer latestPercent) { }
+    public record TopicProgress(Long topicId, String code, String name, Track track, Integer latestPercent,
+                                boolean examPrep) { }
 
     public record AttemptSummary(Long id, String topicCode, String topicName, int score, int total, Instant takenAt,
                                  String level, String section, boolean scored) { }

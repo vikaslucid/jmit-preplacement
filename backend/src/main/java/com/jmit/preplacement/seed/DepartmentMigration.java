@@ -25,6 +25,9 @@ public class DepartmentMigration implements ApplicationRunner {
 
     private static final Logger log = LoggerFactory.getLogger(DepartmentMigration.class);
 
+    /** Technical topics every department needs (not tied to one department), so the migration leaves them shared. */
+    private static final java.util.Set<String> SHARED_CODES = java.util.Set.of("ai");
+
     private final DepartmentRepository departments;
     private final UserRepository users;
     private final TopicRepository topics;
@@ -50,7 +53,7 @@ public class DepartmentMigration implements ApplicationRunner {
         }
         int topicCount = 0;
         for (var t : topics.findAll()) {
-            if (t.getTrack() == Track.TECHNICAL && t.getDepartment() == null) {
+            if (t.getTrack() == Track.TECHNICAL && t.getDepartment() == null && !t.isExamPrep() && !SHARED_CODES.contains(t.getCode())) {
                 t.setDepartment(bca);
                 topicCount++;
             }

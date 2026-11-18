@@ -19,8 +19,9 @@ function DashboardView({ d }) {
   const { user } = useAuth();
   const r = d.rewards;
   const first = (user?.name || '').split(' ')[0];
-  const tech = d.topics.filter((t) => t.track === 'TECHNICAL');
-  const soft = d.topics.filter((t) => t.track === 'SOFT_SKILLS');
+  const tech = d.topics.filter((t) => t.track === 'TECHNICAL' && !t.examPrep);
+  const soft = d.topics.filter((t) => t.track === 'SOFT_SKILLS' && !t.examPrep);
+  const exam = d.topics.filter((t) => t.examPrep);
   const weakest = d.topics.find((t) => t.code === d.nextSuggestedTopicCode);
   const last = d.recentAttempts[0];
   const lastTopic = last && d.topics.find((t) => t.code === last.topicCode);
@@ -101,6 +102,14 @@ function DashboardView({ d }) {
           {soft.map((t) => row(t, 'soft'))}
         </div>
       </div>
+
+      {exam.length > 0 && (
+        <div className="card stack">
+          <div className="row between"><h3>Exam preparation</h3><Link className="small" to="/practice">All topics</Link></div>
+          <p className="small muted">GATE, banking and government exam practice. These topics are not counted in your placement readiness.</p>
+          <div className="grid g2">{exam.map((t) => row(t))}</div>
+        </div>
+      )}
 
       <div className="card stack">
         <div className="row between"><h3><Icon name="trophy" size={18} /> Badges</h3><span className="muted small">{earned} of {r.badges.length} earned</span></div>

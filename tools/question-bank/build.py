@@ -2,7 +2,7 @@ import json, random, subprocess, tempfile, os, sys, sqlite3, importlib
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 HDR = "#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\n"
 BANKS = [("c","bank_c"),("py","bank_py"),("java","bank_java"),("sql","bank_sql"),("web","bank_web"),
-         ("back","bank_back"),("comm","bank_comm"),("inter","bank_inter"),("soft","bank_soft"),("intv","bank_intv"),("ds","bank_ds"),("apt","bank_apt")]
+         ("back","bank_back"),("comm","bank_comm"),("inter","bank_inter"),("soft","bank_soft"),("intv","bank_intv"),("ds","bank_ds"),("apt","bank_apt"),("ai","bank_ai"),("gate","bank_gate"),("quant","bank_quant"),("eng","bank_eng"),("gk","bank_gk"),("bankaw","bank_bankaw")]
 
 def run_code(lang, code, d):
     if lang == "c":

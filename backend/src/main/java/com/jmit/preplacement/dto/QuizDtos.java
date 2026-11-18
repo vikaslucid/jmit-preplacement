@@ -15,7 +15,7 @@ public final class QuizDtos {
     private QuizDtos() { }
 
     public record TopicSummary(Long id, String code, String name, Track track, String blurb,
-                               int questionCount, Integer latestPercent) { }
+                               int questionCount, Integer latestPercent, boolean examPrep) { }
 
     /** One practice level: how many questions it has and the student's latest scored result (null = not tried). */
     public record LevelInfo(Difficulty level, int questionCount, Integer latestPercent) { }
@@ -26,7 +26,8 @@ public final class QuizDtos {
     /** levels and sections are empty for topics that are not split up. */
     public record TopicDetail(Long id, String code, String name, Track track, String blurb,
                               List<String> notes, String handout, int questionCount,
-                              Integer latestPercent, List<LevelInfo> levels, List<SectionInfo> sections) { }
+                              Integer latestPercent, List<LevelInfo> levels, List<SectionInfo> sections,
+                              boolean examPrep) { }
 
     /** A question as a student sees it before answering: no correct index, no explanation. */
     public record QuestionView(Long id, String text, String code, String section, Difficulty level,

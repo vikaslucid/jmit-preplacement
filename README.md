@@ -140,7 +140,7 @@ Fully described in `backend/README.md`, including every Java file, the settings 
 | `src/main/java/.../repository` | Database queries |
 | `src/main/java/.../service` | Grading, scoring and cohort rules |
 | `src/main/java/.../web` | The REST endpoints and error handling |
-| `src/main/java/.../seed` | Loads the 12 topics and 927 questions at startup |
+| `src/main/java/.../seed` | Loads the 18 topics and 1,194 questions at startup |
 | `src/main/resources` | Settings per environment and `seed/topics.json` (all quiz content) |
 | `src/test` | 24 automated tests |
 
@@ -184,7 +184,13 @@ Faculty question management, then video lessons, then rate limiting and password
 | Data Structures in C | Technical | 6 | 54 |
 | Communication, Interpersonal, Workplace Soft Skills, Interview Prep | Non-technical | 6 each | 54 each |
 | Aptitude & Reasoning | Non-technical | 6 | 54 |
-| **Total (12 topics)** | | | **927** |
+| AI, ML & Deep Learning | Technical (shared by all departments) | 6 | 57 |
+| GATE CSE | Exam preparation | 10 | 60 |
+| Quantitative Aptitude (Exams) | Exam preparation | 7 | 42 |
+| English for Competitive Exams | Exam preparation | 6 | 36 |
+| General Awareness | Exam preparation | 6 | 36 |
+| Banking & Financial Awareness | Exam preparation | 6 | 36 |
+| **Total (18 topics)** | | | **1,194** |
 
 All questions are original; no textbook or website text was copied. Questions that show code
 (about 500 "what is the output?" questions in C, Python, Java, JavaScript and SQL, plus the arithmetic questions of Aptitude, which are recomputed in Python) were checked by actually running
@@ -780,3 +786,42 @@ After deploying, check the runner on the server: `docker compose exec runner pyt
 - `backend/.../seed/coding-starter.json`, `coding-btech.json` (generated), `seed/CodingSeeder.java` (pack loader), `domain/SeedMarker.java`, `repository/SeedMarkerRepository.java`.
 - `frontend/src/content/hiring.js`, `frontend/src/pages/Hiring.jsx`, `pages/Coding.jsx` (filters), `pages/Dashboard.jsx` (link fix), `App.jsx` (route and menu).
 - `docker-compose.yml`: the runner's `/tmp` is mounted with `exec` (Docker mounts tmpfs as no-execute by default, which stopped compiled C, C++ programs).
+
+## v10.2 — AI, ML & Deep Learning topic
+
+### What changed and why
+- **A new technical topic, "AI, ML & Deep Learning"**, for interview basics that fresher interviewers now ask: AI vs ML vs DL, types of learning, data preparation, common algorithms, model evaluation (precision, recall, F1, overfitting), neural networks, and LLMs / generative AI / responsible AI. It has 57 questions in 6 sections at Beginner, Intermediate and Advanced level, a handout (with a "likely interview questions" list), and four short notes.
+- **It works exactly like every other topic**: levels, section practice, timed mocks, handout, the dashboard bar, weakest-topic suggestion, department reports. No new screens or tables were needed, which is the point of the topic-from-data design (see "Seed data" above).
+- **Shared by all departments.** The topic has no department, so a B.Tech or other department sees it too. `DepartmentMigration` has a `SHARED_CODES` set (currently only `ai`) so a fresh install behaves the same as the live site, where the topic is added after the migration has already run.
+- **Readiness note:** a technical topic a student has not tried counts as 0 in the technical average, so existing students' technical percentage dips slightly until they try the new topic. This is the app's normal rule for every topic.
+- **Fixed a stale line** on the TCS & Infosys page: it said aptitude practice was not in the app, but the Aptitude & Reasoning topic already exists. Those rows now link to Practice.
+
+### Architecture (nothing new, on purpose)
+`tools/question-bank/bank_ai.py` (questions) → `build.py` (shuffles options, runs every code question and fails the build if a stated answer differs from the real output) → `all_questions.json` → `export_topic.py ai` (copies the topic into `seed/topics.json`) → `DataSeeder` adds the topic, its handout (`seed/handouts/ai.md`) and its questions on the next start. Existing topics, edited questions and student attempts are never touched. A deployed site picks the topic up automatically when the new version starts.
+
+### Files
+- `tools/question-bank/bank_ai.py` (new): the 57 questions. Arithmetic answers use `verify` expressions (precision 40/50, recall 30/40) and code answers use `run=True` (min-max scaling, 80/20 split, linear prediction, ReLU, sigmoid), so all are machine-checked.
+- `tools/question-bank/build.py`: registers the `ai` bank. `tools/question-bank/export_topic.py` (new): writes one topic into `topics.json` without disturbing the others (the topic name, blurb and notes are kept in its `META`).
+- `backend/src/main/resources/seed/topics.json`: now 13 topics. `seed/handouts/ai.md` (new): the handout.
+- `backend/.../seed/DepartmentMigration.java`: the `SHARED_CODES` rule. `ApiIntegrationTest`: topic count 12 → 13 (two assertions).
+- `frontend/src/content/hiring.js`: aptitude rows now link to Practice, and the Prime row points to the new topic.
+- Tests: all 100 pass.
+
+## v10.3 — GATE CSE and government / banking exam preparation
+
+### What changed and why
+- **Five new topics** in a new "Exam preparation" group, for students who also prepare for GATE (B.Tech CSE), banking exams or government exams: **GATE CSE** (10 subjects, 60 questions), **Quantitative Aptitude (Exams)** (42), **English for Competitive Exams** (36), **General Awareness** (36) and **Banking & Financial Awareness** (36). Each has levels, chapter-wise practice, timed mocks, a handout and notes like every other topic.
+- **They do not change placement readiness.** A new column `topics.exam_prep` marks them. `ProgressService` (student score and weakest-topic suggestion) and `CohortService` (mentor and department figures) skip flagged topics, so a student who never opens them is not penalised, and mentors' averages stay about placement. A student's attempts on them are still saved and shown (Dashboard "Exam preparation" card, Practice page group).
+- **Why a flag and not a new Track value:** the `track` column is stored as an enum, and on MySQL Hibernate can create it as a native `enum(...)` column, which `ddl-auto=update` does not alter. A new value could fail on the live database. A new boolean column with a default is added safely (the same way `whatsapp_opt_in` was).
+- **Shared by all departments.** Exam topics have no department, so every student sees them. `DepartmentMigration` leaves them unassigned.
+- **Honest limits.** Current affairs are not included on purpose, because they go out of date. Rates and scheme details in Banking Awareness change, so the handout tells students to check official sources. Only MCQ is supported, so GATE multiple-select and numerical-answer types are practised as MCQs. Concept questions (English, General Awareness, Banking) need a teacher to review them. Every calculated answer in GATE and Quantitative Aptitude was recomputed in Python by `build.py`.
+
+### Architecture (unchanged pipeline)
+`bank_*.py` (questions) -> `build.py` (shuffles options, runs every code and arithmetic check, fails on a wrong answer) -> `all_questions.json` -> `export_topic.py gate quant eng gk bankaw` (writes the topics into `seed/topics.json`, with `examPrep: true`) -> `DataSeeder` adds each topic, its handout and its questions at startup, and sets the flag. A live site picks the new topics up when the new version starts; existing data is not touched.
+
+### Files
+- `tools/question-bank/bank_gate.py`, `bank_quant.py`, `bank_eng.py`, `bank_gk.py`, `bank_bankaw.py` (new): the questions. `build.py` registers them. `export_topic.py` carries the topic names, blurbs and notes of the new topics.
+- `backend/.../seed/handouts/gate.md`, `quant.md`, `eng.md`, `gk.md`, `bankaw.md` (new): the handouts. `seed/topics.json`: 18 topics.
+- `domain/Topic.java` (the `examPrep` column), `seed/DataSeeder.java` (`examPrep` in the seed record, applied also to existing topics), `seed/DepartmentMigration.java`, `service/ProgressService.java`, `service/CohortService.java`, `service/QuizService.java`, `dto/ProgressDtos.java`, `dto/QuizDtos.java` (the flag is sent to the screens).
+- Frontend: `pages/Dashboard.jsx` (Exam preparation card), `pages/Practice.jsx` (a "Show" drop-down: Technical, Non-technical, Exam preparation, with the count of topics in each; the Exam option appears only when such topics exist).
+- Tests (101 pass): new `ExamPrepTest` (the five topics exist and are flagged; a perfect GATE score is saved but readiness, technical, non-technical and the weakest-topic suggestion do not move). `ApiIntegrationTest` topic count is now 18.

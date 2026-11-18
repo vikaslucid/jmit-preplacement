@@ -27,10 +27,10 @@ export const COMPANIES = [
     tracks: [
       ['Ninja', 'Mass-hiring entry role. Reported package about 3.4 LPA.'],
       ['Digital', 'Higher NQT score with a good Advanced coding result. Reported package about 7 LPA.'],
-      ['Prime', 'Top NQT scores and strong coding; interviews also look for AI or data project work. Reported package about 9 to 11 LPA.'],
+      ['Prime', 'Top NQT scores and strong coding; interviews also look for AI or data project work (see the AI, ML & Deep Learning topic). Reported package about 9 to 11 LPA.'],
     ],
     prepare: [
-      ['Aptitude (numbers, reasoning, verbal)', 'Not yet in this app. Practise from a separate aptitude book or site for now.', null],
+      ['Aptitude (numbers, reasoning, verbal)', 'Practise the Aptitude & Reasoning topic: percentages, profit and loss, speed and work, series, logic and verbal ability.', '/practice'],
       ['Programming logic and coding', 'Easy and Medium problems: loops, strings, arrays, basic hashing.', '/coding'],
       ['Technical interview', 'Practise the language and database topics, then the Interview prep section.', '/practice'],
       ['HR and managerial interview', 'Communication and soft-skills topics and the Interview prep section.', '/interview'],
@@ -64,7 +64,7 @@ export const COMPANIES = [
       ['HackWithInfy', 'Infosys’s national coding contest. Candidates describe two online coding rounds, the first about 3 hours with three problems of easy, medium and hard level; strong performers are shortlisted for the Power Programmer track.'],
     ],
     prepare: [
-      ['Aptitude and reasoning', 'Not yet in this app. Needed for the Systems Engineer test.', null],
+      ['Aptitude and reasoning', 'Practise the Aptitude & Reasoning topic. It is needed for the Systems Engineer test.', '/practice'],
       ['Data structures and algorithms', 'The B.Tech pack in Coding: arrays, hashing, stacks, binary search, dynamic programming, graphs. Try the Medium and Hard problems.', '/coding'],
       ['Language and database basics', 'Practice topics with levels, then timed mocks.', '/practice'],
       ['Interviews', 'Interview prep and soft skills.', '/interview'],

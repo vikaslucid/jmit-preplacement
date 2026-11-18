@@ -13425,5 +13425,4099 @@
     "explanation": "Happiness names a quality."
    }
   ]
+ },
+ {
+  "code": "ai",
+  "name": "AI, ML & Deep Learning",
+  "track": "TECHNICAL",
+  "blurb": "Interview basics of AI, ML and deep learning in 6 sections: basics, data, algorithms, evaluation, neural networks, LLMs and responsible AI.",
+  "notes": [
+   "AI is the goal, machine learning is learning from data, and deep learning is ML with many-layered neural networks.",
+   "Supervised learning uses labelled data, unsupervised learning finds groups, and reinforcement learning learns from rewards.",
+   "Always test on data the model has not seen. Watch for overfitting, and do not trust accuracy alone on imbalanced data.",
+   "Precision = TP / (TP + FP). Recall = TP / (TP + FN). F1 is their harmonic mean."
+  ],
+  "questions": [
+   {
+    "key": "ai-basics-b1",
+    "difficulty": "BEGINNER",
+    "section": "AI, ML & DL Basics",
+    "text": "Which statement describes Artificial Intelligence (AI) best?",
+    "code": null,
+    "options": [
+     "A type of database",
+     "Machines doing tasks that normally need human intelligence",
+     "A program that only stores large amounts of data",
+     "A faster kind of computer hardware"
+    ],
+    "correctIndex": 1,
+    "explanation": "AI is the broad goal of making machines perform tasks such as understanding language, recognising images and making decisions."
+   },
+   {
+    "key": "ai-basics-b2",
+    "difficulty": "BEGINNER",
+    "section": "AI, ML & DL Basics",
+    "text": "What is Machine Learning (ML)?",
+    "code": null,
+    "options": [
+     "Copying a program from one computer to another",
+     "Computers learning patterns from data instead of being given every rule",
+     "Writing every rule by hand in if-else statements",
+     "A machine that repairs itself"
+    ],
+    "correctIndex": 1,
+    "explanation": "In ML the model finds the rules from examples. In traditional programming a developer writes the rules."
+   },
+   {
+    "key": "ai-basics-b3",
+    "difficulty": "BEGINNER",
+    "section": "AI, ML & DL Basics",
+    "text": "What is Deep Learning (DL)?",
+    "code": null,
+    "options": [
+     "Another name for statistics",
+     "A part of ML that uses neural networks with many layers",
+     "Learning that takes a very long time",
+     "A way of storing data deep inside a database"
+    ],
+    "correctIndex": 1,
+    "explanation": "The word 'deep' refers to the many layers in the network."
+   },
+   {
+    "key": "ai-basics-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "AI, ML & DL Basics",
+    "text": "Which statement about AI, ML and DL is correct?",
+    "code": null,
+    "options": [
+     "DL is a subset of ML, and ML is a subset of AI",
+     "AI is a subset of ML, and ML is a subset of DL",
+     "ML and DL are the same thing",
+     "DL is bigger than AI"
+    ],
+    "correctIndex": 0,
+    "explanation": "Think of three nested circles: AI is the biggest, ML sits inside it and DL sits inside ML."
+   },
+   {
+    "key": "ai-basics-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "AI, ML & DL Basics",
+    "text": "A spam filter is trained on emails already marked 'spam' or 'not spam'. Which type of learning is this?",
+    "code": null,
+    "options": [
+     "Unsupervised learning",
+     "Reinforcement learning",
+     "Transfer learning",
+     "Supervised learning"
+    ],
+    "correctIndex": 3,
+    "explanation": "Supervised learning uses labelled examples: every input comes with the correct answer."
+   },
+   {
+    "key": "ai-basics-i3",
+    "difficulty": "INTERMEDIATE",
+    "section": "AI, ML & DL Basics",
+    "text": "A shop groups its customers into segments without any ready-made labels. Which type of learning is this?",
+    "code": null,
+    "options": [
+     "Rule-based programming",
+     "Supervised learning",
+     "Unsupervised learning",
+     "Reinforcement learning"
+    ],
+    "correctIndex": 2,
+    "explanation": "Clustering finds natural groups in unlabelled data."
+   },
+   {
+    "key": "ai-basics-a1",
+    "difficulty": "ADVANCED",
+    "section": "AI, ML & DL Basics",
+    "text": "A program learns to play a game by receiving points for good moves and penalties for bad moves. Which type of learning is this?",
+    "code": null,
+    "options": [
+     "Reinforcement learning",
+     "Supervised learning",
+     "Semi-structured learning",
+     "Unsupervised learning"
+    ],
+    "correctIndex": 0,
+    "explanation": "An agent learns by trial and error to maximise the total reward."
+   },
+   {
+    "key": "ai-basics-a2",
+    "difficulty": "ADVANCED",
+    "section": "AI, ML & DL Basics",
+    "text": "Which of these is NOT a machine learning task?",
+    "code": null,
+    "options": [
+     "Recognising faces in photos",
+     "Recommending movies to a user",
+     "Predicting house prices from past sales",
+     "Sorting a list with bubble sort"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bubble sort follows a fixed algorithm and learns nothing from data. The others learn patterns from examples."
+   },
+   {
+    "key": "ai-basics-a3",
+    "difficulty": "ADVANCED",
+    "section": "AI, ML & DL Basics",
+    "text": "Why does deep learning usually need much more data and computing power than classical ML?",
+    "code": null,
+    "options": [
+     "Because it cannot work on a laptop at all",
+     "Because it only works with text data",
+     "Because it does not use mathematics",
+     "It has millions of parameters to learn, so it needs large data and GPUs"
+    ],
+    "correctIndex": 3,
+    "explanation": "More layers mean more weights to adjust. Without enough data such a model memorises instead of learning."
+   },
+   {
+    "key": "ai-data-b1",
+    "difficulty": "BEGINNER",
+    "section": "Data & Preprocessing",
+    "text": "In machine learning, what are 'features'?",
+    "code": null,
+    "options": [
+     "The final answers the model gives",
+     "The input variables used to make a prediction",
+     "The errors in the data",
+     "The speed of the computer"
+    ],
+    "correctIndex": 1,
+    "explanation": "For house prices, features could be area, rooms and location."
+   },
+   {
+    "key": "ai-data-b2",
+    "difficulty": "BEGINNER",
+    "section": "Data & Preprocessing",
+    "text": "What is the 'label' or 'target'?",
+    "code": null,
+    "options": [
+     "A kind of graph",
+     "The first column of every dataset",
+     "The name of the file",
+     "The value we want the model to predict"
+    ],
+    "correctIndex": 3,
+    "explanation": "In supervised learning every training row has a label: the correct answer."
+   },
+   {
+    "key": "ai-data-b3",
+    "difficulty": "BEGINNER",
+    "section": "Data & Preprocessing",
+    "text": "Why do we split data into a training set and a test set?",
+    "code": null,
+    "options": [
+     "To make the dataset smaller and faster to open",
+     "To keep two copies for backup",
+     "To delete the wrong rows",
+     "To check how the model performs on data it has never seen"
+    ],
+    "correctIndex": 3,
+    "explanation": "A model tested only on its own training data can look perfect and still fail in real use."
+   },
+   {
+    "key": "ai-data-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Data & Preprocessing",
+    "text": "A column has some missing values. Which is a common way to handle them?",
+    "code": null,
+    "options": [
+     "Replace them with the word 'error'",
+     "Delete the whole dataset",
+     "Leave them and hope the model copes",
+     "Fill them with the mean or median, or drop the rows"
+    ],
+    "correctIndex": 3,
+    "explanation": "Choose the method by how much is missing and why. Many models cannot accept empty values."
+   },
+   {
+    "key": "ai-data-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Data & Preprocessing",
+    "text": "Why do we scale features (for example, to the range 0 to 1)?",
+    "code": null,
+    "options": [
+     "To change the labels",
+     "To remove duplicates",
+     "To make the file smaller",
+     "So that features with large values do not dominate the model"
+    ],
+    "correctIndex": 3,
+    "explanation": "A salary in lakhs would overpower an age in years in distance-based models such as kNN. Scaling puts them on a similar footing."
+   },
+   {
+    "key": "ai-data-i3",
+    "difficulty": "INTERMEDIATE",
+    "section": "Data & Preprocessing",
+    "text": "What does one-hot encoding do?",
+    "code": null,
+    "options": [
+     "Turns text into a single number between 0 and 100",
+     "Turns each category into its own 0/1 column",
+     "Deletes the categorical columns",
+     "Sorts the data alphabetically"
+    ],
+    "correctIndex": 1,
+    "explanation": "A 'city' column with Delhi, Pune, Agra becomes three columns, and exactly one holds a 1 in each row."
+   },
+   {
+    "key": "ai-data-a1",
+    "difficulty": "ADVANCED",
+    "section": "Data & Preprocessing",
+    "text": "What is 'data leakage'?",
+    "code": null,
+    "options": [
+     "Information from the test data sneaks into training, so the score looks unrealistically good",
+     "Data being stolen from the server",
+     "Data being lost because the disk is full",
+     "Removing the label column"
+    ],
+    "correctIndex": 0,
+    "explanation": "Example: scaling using statistics of the full dataset before splitting. The model has indirectly seen the test data."
+   },
+   {
+    "key": "ai-data-a2",
+    "difficulty": "ADVANCED",
+    "section": "Data & Preprocessing",
+    "text": "What is the output? (min-max scaling of 30 in the range 10 to 50)",
+    "code": "x = 30\nlow, high = 10, 50\nprint((x - low) / (high - low))",
+    "options": [
+     "0.6",
+     "0.3",
+     "0.5",
+     "30"
+    ],
+    "correctIndex": 2,
+    "explanation": "scaled = (x - min) / (max - min) = (30 - 10) / (50 - 10) = 0.5."
+   },
+   {
+    "key": "ai-data-a3",
+    "difficulty": "ADVANCED",
+    "section": "Data & Preprocessing",
+    "text": "What is the output? (rows left for training after an 80/20 split of 1000 rows)",
+    "code": "rows = 1000\ntest = int(rows * 0.2)\nprint(rows - test)",
+    "options": [
+     "200",
+     "800",
+     "980",
+     "20"
+    ],
+    "correctIndex": 1,
+    "explanation": "The test set takes 20% = 200 rows, so 800 rows remain for training."
+   },
+   {
+    "key": "ai-algorithms-b1",
+    "difficulty": "BEGINNER",
+    "section": "Core Algorithms",
+    "text": "Linear regression is used to predict what kind of output?",
+    "code": null,
+    "options": [
+     "A cluster name",
+     "A continuous number, such as a price",
+     "An image",
+     "A yes/no class only"
+    ],
+    "correctIndex": 1,
+    "explanation": "Regression predicts numbers; classification predicts categories."
+   },
+   {
+    "key": "ai-algorithms-b2",
+    "difficulty": "BEGINNER",
+    "section": "Core Algorithms",
+    "text": "Logistic regression is mainly used for which task?",
+    "code": null,
+    "options": [
+     "Sorting data",
+     "Classification (for example spam or not spam)",
+     "Compressing images",
+     "Predicting house prices"
+    ],
+    "correctIndex": 1,
+    "explanation": "Despite its name it is a classification method. It outputs a probability between 0 and 1."
+   },
+   {
+    "key": "ai-algorithms-b3",
+    "difficulty": "BEGINNER",
+    "section": "Core Algorithms",
+    "text": "What does the 'k' in k-means stand for?",
+    "code": null,
+    "options": [
+     "The number of rows",
+     "The number of features",
+     "The number of errors",
+     "The number of clusters"
+    ],
+    "correctIndex": 3,
+    "explanation": "You choose k, and the algorithm groups the data into k clusters. k-means is unsupervised."
+   },
+   {
+    "key": "ai-algorithms-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Core Algorithms",
+    "text": "How does the k-nearest neighbours (kNN) algorithm classify a new point?",
+    "code": null,
+    "options": [
+     "By the average of all labels",
+     "By choosing the label at random",
+     "By drawing a straight line through the data",
+     "By the majority label of the k closest points"
+    ],
+    "correctIndex": 3,
+    "explanation": "kNN stores the data and compares distances. It does little work in training and more work at prediction time."
+   },
+   {
+    "key": "ai-algorithms-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Core Algorithms",
+    "text": "What is a decision tree?",
+    "code": null,
+    "options": [
+     "A kind of neural network",
+     "A graph of the file system",
+     "A method that always gives the same answer",
+     "A model that splits data with a series of yes/no questions on features"
+    ],
+    "correctIndex": 3,
+    "explanation": "Each internal node asks a question, each branch is an answer and each leaf gives a prediction. Trees are easy to explain."
+   },
+   {
+    "key": "ai-algorithms-i3",
+    "difficulty": "INTERMEDIATE",
+    "section": "Core Algorithms",
+    "text": "A trained linear model is y = 3x + 2. What is the output?",
+    "code": "w = 3\nb = 2\nx = 4\nprint(w * x + b)",
+    "options": [
+     "11",
+     "12",
+     "9",
+     "14"
+    ],
+    "correctIndex": 3,
+    "explanation": "Substitute x = 4: 3 * 4 + 2 = 14."
+   },
+   {
+    "key": "ai-algorithms-i4",
+    "difficulty": "INTERMEDIATE",
+    "section": "Core Algorithms",
+    "text": "What is a random forest?",
+    "code": null,
+    "options": [
+     "Many decision trees whose votes are combined",
+     "A forest of linked lists",
+     "One very deep decision tree",
+     "A neural network with random weights"
+    ],
+    "correctIndex": 0,
+    "explanation": "Each tree is trained on a random part of the data and the final answer is a vote (or average) across trees."
+   },
+   {
+    "key": "ai-algorithms-a1",
+    "difficulty": "ADVANCED",
+    "section": "Core Algorithms",
+    "text": "Why is Naive Bayes called 'naive'?",
+    "code": null,
+    "options": [
+     "It assumes the features are independent of each other given the class",
+     "Because it ignores the labels",
+     "Because it is a very old algorithm",
+     "Because it makes random guesses"
+    ],
+    "correctIndex": 0,
+    "explanation": "This simple assumption is rarely true, but the method still works well for text such as spam filtering."
+   },
+   {
+    "key": "ai-algorithms-a2",
+    "difficulty": "ADVANCED",
+    "section": "Core Algorithms",
+    "text": "What does a Support Vector Machine (SVM) try to find?",
+    "code": null,
+    "options": [
+     "The smallest tree",
+     "The boundary that separates the classes with the widest margin",
+     "The most common value in the data",
+     "The shortest path between two points"
+    ],
+    "correctIndex": 1,
+    "explanation": "A wider margin usually means better generalisation to new data."
+   },
+   {
+    "key": "ai-algorithms-a3",
+    "difficulty": "ADVANCED",
+    "section": "Core Algorithms",
+    "text": "Why does a random forest usually overfit less than a single deep decision tree?",
+    "code": null,
+    "options": [
+     "Because it trains for fewer epochs",
+     "Averaging many different trees reduces the variance",
+     "Because it uses fewer features",
+     "Because it ignores the labels"
+    ],
+    "correctIndex": 1,
+    "explanation": "One deep tree memorises noise. Combining many trees cancels out their individual mistakes."
+   },
+   {
+    "key": "ai-evaluation-b1",
+    "difficulty": "BEGINNER",
+    "section": "Model Evaluation",
+    "text": "What is accuracy?",
+    "code": null,
+    "options": [
+     "Correct predictions divided by total predictions",
+     "The size of the dataset",
+     "The time taken to train",
+     "The number of features"
+    ],
+    "correctIndex": 0,
+    "explanation": "If a model gets 90 of 100 predictions right, its accuracy is 90%."
+   },
+   {
+    "key": "ai-evaluation-b2",
+    "difficulty": "BEGINNER",
+    "section": "Model Evaluation",
+    "text": "What is overfitting?",
+    "code": null,
+    "options": [
+     "The model does very well on training data but poorly on new data",
+     "The model trains too quickly",
+     "The dataset has too few columns",
+     "The model is too small"
+    ],
+    "correctIndex": 0,
+    "explanation": "The model has memorised the training examples, including their noise, instead of learning the general pattern."
+   },
+   {
+    "key": "ai-evaluation-b3",
+    "difficulty": "BEGINNER",
+    "section": "Model Evaluation",
+    "text": "What is underfitting?",
+    "code": null,
+    "options": [
+     "The model has too much data",
+     "The model performs perfectly",
+     "The model is too simple and does poorly even on the training data",
+     "The model is trained twice"
+    ],
+    "correctIndex": 2,
+    "explanation": "An underfit model misses the real pattern. A more flexible model or better features can help."
+   },
+   {
+    "key": "ai-evaluation-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Model Evaluation",
+    "text": "A model gives 40 true positives and 10 false positives. What is its precision?",
+    "code": null,
+    "options": [
+     "0.8",
+     "0.4",
+     "0.25",
+     "1.25"
+    ],
+    "correctIndex": 0,
+    "explanation": "Precision = TP / (TP + FP) = 40 / 50 = 0.8. It answers: of everything predicted positive, how much was right?"
+   },
+   {
+    "key": "ai-evaluation-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Model Evaluation",
+    "text": "A model finds 30 true positives and misses 10 positives (false negatives). What is its recall?",
+    "code": null,
+    "options": [
+     "0.3",
+     "1.33",
+     "0.75",
+     "0.33"
+    ],
+    "correctIndex": 2,
+    "explanation": "Recall = TP / (TP + FN) = 30 / 40 = 0.75. It answers: of all real positives, how many did we find?"
+   },
+   {
+    "key": "ai-evaluation-i3",
+    "difficulty": "INTERMEDIATE",
+    "section": "Model Evaluation",
+    "text": "In which situation is high recall more important than high precision?",
+    "code": null,
+    "options": [
+     "Choosing a song to play next",
+     "Counting website visitors",
+     "Screening for a serious disease, where missing a sick patient is costly",
+     "Sorting emails by date"
+    ],
+    "correctIndex": 2,
+    "explanation": "When a missed case (false negative) is more harmful than a false alarm, we favour recall."
+   },
+   {
+    "key": "ai-evaluation-a1",
+    "difficulty": "ADVANCED",
+    "section": "Model Evaluation",
+    "text": "Out of every 100 transactions, 99 are genuine and 1 is fraud. A model always answers 'genuine'. What is true?",
+    "code": null,
+    "options": [
+     "It is a perfect model",
+     "Its recall for fraud is 100%",
+     "Its accuracy is 99%, yet it never catches any fraud",
+     "Its accuracy is 1%"
+    ],
+    "correctIndex": 2,
+    "explanation": "With imbalanced classes, accuracy can mislead. Check precision, recall or F1 for the rare class."
+   },
+   {
+    "key": "ai-evaluation-a2",
+    "difficulty": "ADVANCED",
+    "section": "Model Evaluation",
+    "text": "Why does the F1 score use the harmonic mean of precision and recall instead of a simple average?",
+    "code": null,
+    "options": [
+     "It is easier to calculate",
+     "It always equals accuracy",
+     "It ignores false positives",
+     "It is low if either precision or recall is low"
+    ],
+    "correctIndex": 3,
+    "explanation": "A model with precision 1.0 and recall 0.01 gets a simple average of about 0.5, but a very low F1."
+   },
+   {
+    "key": "ai-evaluation-a3",
+    "difficulty": "ADVANCED",
+    "section": "Model Evaluation",
+    "text": "What is k-fold cross-validation?",
+    "code": null,
+    "options": [
+     "Training the model k times on the same data",
+     "Deleting k rows from the data",
+     "Using k different algorithms",
+     "Splitting data into k parts and training and testing k times, using each part as the test set once"
+    ],
+    "correctIndex": 3,
+    "explanation": "It gives a more reliable estimate of performance than a single train/test split."
+   },
+   {
+    "key": "ai-deep-b1",
+    "difficulty": "BEGINNER",
+    "section": "Neural Networks & Deep Learning",
+    "text": "What does an artificial neuron do?",
+    "code": null,
+    "options": [
+     "Sorts the inputs",
+     "Deletes unused data",
+     "Stores one row of the dataset",
+     "Multiplies inputs by weights, adds a bias and applies an activation function"
+    ],
+    "correctIndex": 3,
+    "explanation": "The result is passed on to the next layer. Learning means adjusting the weights and biases."
+   },
+   {
+    "key": "ai-deep-b2",
+    "difficulty": "BEGINNER",
+    "section": "Neural Networks & Deep Learning",
+    "text": "What does the ReLU activation function return for the input -3?",
+    "code": "print(max(0, -3))",
+    "options": [
+     "3",
+     "1",
+     "-3",
+     "0"
+    ],
+    "correctIndex": 3,
+    "explanation": "ReLU(x) = max(0, x). Negative inputs become 0 and positive inputs pass through unchanged."
+   },
+   {
+    "key": "ai-deep-b3",
+    "difficulty": "BEGINNER",
+    "section": "Neural Networks & Deep Learning",
+    "text": "What is an 'epoch' in neural network training?",
+    "code": null,
+    "options": [
+     "One layer of the network",
+     "One neuron",
+     "One wrong prediction",
+     "One full pass through the whole training dataset"
+    ],
+    "correctIndex": 3,
+    "explanation": "Training usually runs for many epochs. A batch is just a small part of the data inside one epoch."
+   },
+   {
+    "key": "ai-deep-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Neural Networks & Deep Learning",
+    "text": "What does gradient descent do?",
+    "code": null,
+    "options": [
+     "Splits the data into train and test",
+     "Chooses the best dataset",
+     "Removes features",
+     "Repeatedly adjusts the weights in the direction that reduces the loss"
+    ],
+    "correctIndex": 3,
+    "explanation": "The gradient tells us which way the loss increases, so we step the opposite way."
+   },
+   {
+    "key": "ai-deep-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Neural Networks & Deep Learning",
+    "text": "What is backpropagation?",
+    "code": null,
+    "options": [
+     "Copying the weights to another model",
+     "Calculating how much each weight contributed to the error, from the output layer back to the first layer",
+     "Running the model in reverse to generate data",
+     "Deleting the last layer"
+    ],
+    "correctIndex": 1,
+    "explanation": "It uses the chain rule to produce the gradients that gradient descent needs."
+   },
+   {
+    "key": "ai-deep-i3",
+    "difficulty": "INTERMEDIATE",
+    "section": "Neural Networks & Deep Learning",
+    "text": "Which type of neural network is best known for working with images?",
+    "code": null,
+    "options": [
+     "Convolutional Neural Network (CNN)",
+     "K-means",
+     "Decision stump",
+     "Linear regression"
+    ],
+    "correctIndex": 0,
+    "explanation": "CNN layers use small filters to detect edges, textures and shapes, then combine them into objects."
+   },
+   {
+    "key": "ai-deep-i4",
+    "difficulty": "INTERMEDIATE",
+    "section": "Neural Networks & Deep Learning",
+    "text": "Which type of network is designed for sequences such as text or time series?",
+    "code": null,
+    "options": [
+     "Principal component analysis",
+     "K-nearest neighbours",
+     "Recurrent Neural Network (RNN) and its variants such as LSTM",
+     "Naive Bayes"
+    ],
+    "correctIndex": 2,
+    "explanation": "An RNN keeps a memory of earlier items in the sequence. Transformers now do this job in most modern systems."
+   },
+   {
+    "key": "ai-deep-a1",
+    "difficulty": "ADVANCED",
+    "section": "Neural Networks & Deep Learning",
+    "text": "What is the output? (sigmoid of 0)",
+    "code": "import math\nprint(1 / (1 + math.exp(0)))",
+    "options": [
+     "1",
+     "0.25",
+     "0.5",
+     "0"
+    ],
+    "correctIndex": 2,
+    "explanation": "sigmoid(x) = 1 / (1 + e^(-x)). At x = 0 this is 1 / 2 = 0.5. The sigmoid squeezes any number into the range 0 to 1."
+   },
+   {
+    "key": "ai-deep-a2",
+    "difficulty": "ADVANCED",
+    "section": "Neural Networks & Deep Learning",
+    "text": "What does dropout do during training?",
+    "code": null,
+    "options": [
+     "Stops training early forever",
+     "Removes the output layer",
+     "Randomly switches off some neurons to reduce overfitting",
+     "Drops the rows with missing values"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because any neuron may disappear, the network cannot rely on a few neurons and learns more robust features."
+   },
+   {
+    "key": "ai-deep-a3",
+    "difficulty": "ADVANCED",
+    "section": "Neural Networks & Deep Learning",
+    "text": "What can happen if the learning rate is set far too high?",
+    "code": null,
+    "options": [
+     "Nothing, the learning rate is not important",
+     "The model always becomes more accurate",
+     "Training becomes slower but always succeeds",
+     "The loss may bounce around or grow instead of falling"
+    ],
+    "correctIndex": 3,
+    "explanation": "Large steps overshoot the minimum of the loss. Too small a rate makes training very slow."
+   },
+   {
+    "key": "ai-deep-a4",
+    "difficulty": "ADVANCED",
+    "section": "Neural Networks & Deep Learning",
+    "text": "Why do neural networks need non-linear activation functions?",
+    "code": null,
+    "options": [
+     "Without them, stacked layers collapse into a single linear transformation",
+     "To store the labels",
+     "To make the network run on a CPU",
+     "To reduce the number of weights"
+    ],
+    "correctIndex": 0,
+    "explanation": "A chain of linear steps is still linear, so the network could never learn curved or complex patterns."
+   },
+   {
+    "key": "ai-modern-b1",
+    "difficulty": "BEGINNER",
+    "section": "NLP, LLMs & Responsible AI",
+    "text": "What is Natural Language Processing (NLP)?",
+    "code": null,
+    "options": [
+     "Making computers work with human language, in text or speech",
+     "Making computers faster",
+     "Translating C into Java",
+     "Storing text in a database"
+    ],
+    "correctIndex": 0,
+    "explanation": "Examples: chatbots, translation, sentiment analysis and voice assistants."
+   },
+   {
+    "key": "ai-modern-b2",
+    "difficulty": "BEGINNER",
+    "section": "NLP, LLMs & Responsible AI",
+    "text": "What do we call models such as ChatGPT, Claude and Gemini?",
+    "code": null,
+    "options": [
+     "Local Learning Modules",
+     "Layered Lookup Maps",
+     "Linear Logic Machines",
+     "Large Language Models (LLMs)"
+    ],
+    "correctIndex": 3,
+    "explanation": "They are neural networks trained on huge amounts of text to predict and generate language."
+   },
+   {
+    "key": "ai-modern-b3",
+    "difficulty": "BEGINNER",
+    "section": "NLP, LLMs & Responsible AI",
+    "text": "What is Generative AI?",
+    "code": null,
+    "options": [
+     "AI that creates new content such as text, images, audio or code",
+     "AI that only sorts data",
+     "AI that only detects spam",
+     "AI that only stores files"
+    ],
+    "correctIndex": 0,
+    "explanation": "Generative models learn the pattern of their training data and produce new examples in the same style."
+   },
+   {
+    "key": "ai-modern-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "NLP, LLMs & Responsible AI",
+    "text": "In an LLM, what is a 'token'?",
+    "code": null,
+    "options": [
+     "A paid subscription",
+     "A graphics card",
+     "A password for the model",
+     "A small piece of text, such as a word or part of a word, that the model reads"
+    ],
+    "correctIndex": 3,
+    "explanation": "Models read and write tokens, and limits and prices are usually counted in tokens."
+   },
+   {
+    "key": "ai-modern-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "NLP, LLMs & Responsible AI",
+    "text": "What is an AI 'hallucination'?",
+    "code": null,
+    "options": [
+     "The model runs out of memory",
+     "The model gives a confident answer that is false or made up",
+     "The model shows a picture",
+     "The model refuses every question"
+    ],
+    "correctIndex": 1,
+    "explanation": "LLMs predict likely text, not verified facts, so important answers must be checked."
+   },
+   {
+    "key": "ai-modern-i3",
+    "difficulty": "INTERMEDIATE",
+    "section": "NLP, LLMs & Responsible AI",
+    "text": "What is the key idea of the Transformer architecture?",
+    "code": null,
+    "options": [
+     "Reading text strictly one letter at a time",
+     "Self-attention: each word weighs how relevant every other word is",
+     "Removing all the layers",
+     "Using only if-else rules"
+    ],
+    "correctIndex": 1,
+    "explanation": "Attention lets the model use context from the whole sentence at once, and it is also faster to train in parallel."
+   },
+   {
+    "key": "ai-modern-a1",
+    "difficulty": "ADVANCED",
+    "section": "NLP, LLMs & Responsible AI",
+    "text": "What is RAG (Retrieval-Augmented Generation)?",
+    "code": null,
+    "options": [
+     "Deleting old data from the model",
+     "Retraining the model from scratch each time",
+     "A faster GPU",
+     "Fetching relevant documents and giving them to the model as context before it answers"
+    ],
+    "correctIndex": 3,
+    "explanation": "RAG lets a model answer from your own up-to-date documents and reduces made-up answers."
+   },
+   {
+    "key": "ai-modern-a2",
+    "difficulty": "ADVANCED",
+    "section": "NLP, LLMs & Responsible AI",
+    "text": "How is fine-tuning different from prompting?",
+    "code": null,
+    "options": [
+     "Fine-tuning updates the model's weights with extra data, while prompting only changes the input",
+     "Fine-tuning only changes the font",
+     "Prompting retrains the model",
+     "They are the same thing"
+    ],
+    "correctIndex": 0,
+    "explanation": "A prompt works instantly and costs nothing to train. Fine-tuning needs data and compute but can teach a new style or domain."
+   },
+   {
+    "key": "ai-modern-a3",
+    "difficulty": "ADVANCED",
+    "section": "NLP, LLMs & Responsible AI",
+    "text": "Why can an AI hiring tool treat some groups unfairly?",
+    "code": null,
+    "options": [
+     "Because AI cannot read names",
+     "Because computers are always random",
+     "It can learn the unfair patterns that are present in its training data",
+     "Because it has no weights"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bias in, bias out. Responsible AI means auditing the data, testing results for different groups and keeping a human in the loop."
+   }
+  ]
+ },
+ {
+  "code": "gate",
+  "name": "GATE CSE",
+  "track": "TECHNICAL",
+  "examPrep": true,
+  "blurb": "GATE Computer Science practice in 10 subjects: digital logic, architecture, OS, DBMS, networks, theory of computation, compilers, algorithms, discrete maths and engineering maths.",
+  "notes": [
+   "GATE CS has 65 questions for 100 marks in 3 hours, with MCQ, MSQ and numerical-answer questions. Check the official brochure for the current pattern.",
+   "Revise the core subjects first (algorithms, OS, DBMS, networks, TOC, architecture), then engineering mathematics and aptitude.",
+   "Numerical-answer questions give no options, so practise calculating exactly: cache and pipeline timing, subnetting, page tables, combinatorics.",
+   "Negative marking applies to MCQs, so do not guess blindly."
+  ],
+  "questions": [
+   {
+    "key": "gate-dl-b1",
+    "difficulty": "BEGINNER",
+    "section": "Digital Logic",
+    "text": "Which two gates are called universal gates?",
+    "code": null,
+    "options": [
+     "XOR and XNOR",
+     "NOT and AND",
+     "AND and OR",
+     "NAND and NOR"
+    ],
+    "correctIndex": 3,
+    "explanation": "Any Boolean function can be built using only NAND gates or only NOR gates."
+   },
+   {
+    "key": "gate-dl-b2",
+    "difficulty": "BEGINNER",
+    "section": "Digital Logic",
+    "text": "How many bits are needed to write the decimal number 100 in binary?",
+    "code": null,
+    "options": [
+     "5",
+     "7",
+     "8",
+     "6"
+    ],
+    "correctIndex": 1,
+    "explanation": "100 is 1100100 in binary, which has 7 bits."
+   },
+   {
+    "key": "gate-dl-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Digital Logic",
+    "text": "How many minterms does a Boolean function of 3 variables have?",
+    "code": null,
+    "options": [
+     "9",
+     "6",
+     "8",
+     "3"
+    ],
+    "correctIndex": 2,
+    "explanation": "There are 2^n input combinations, and each has one minterm: 2^3 = 8."
+   },
+   {
+    "key": "gate-dl-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Digital Logic",
+    "text": "In a half adder, the sum and the carry are produced by which gates?",
+    "code": null,
+    "options": [
+     "XOR for the sum and AND for the carry",
+     "XNOR for the sum and OR for the carry",
+     "OR for the sum and NAND for the carry",
+     "AND for the sum and XOR for the carry"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sum = A XOR B. Carry = A AND B."
+   },
+   {
+    "key": "gate-dl-a1",
+    "difficulty": "ADVANCED",
+    "section": "Digital Logic",
+    "text": "How many select lines does a 4-to-1 multiplexer need?",
+    "code": null,
+    "options": [
+     "3",
+     "2",
+     "1",
+     "4"
+    ],
+    "correctIndex": 1,
+    "explanation": "With n select lines we can choose among 2^n inputs, so 4 inputs need 2 lines."
+   },
+   {
+    "key": "gate-dl-a2",
+    "difficulty": "ADVANCED",
+    "section": "Digital Logic",
+    "text": "What decimal value does the 8-bit two's complement number 11110110 represent?",
+    "code": null,
+    "options": [
+     "-9",
+     "-10",
+     "246",
+     "-118"
+    ],
+    "correctIndex": 1,
+    "explanation": "The leading bit is 1, so the number is negative: 246 - 256 = -10."
+   },
+   {
+    "key": "gate-coa-b1",
+    "difficulty": "BEGINNER",
+    "section": "Computer Organization & Architecture",
+    "text": "Which memory in a computer is the fastest?",
+    "code": null,
+    "options": [
+     "Registers",
+     "Main memory (RAM)",
+     "Cache of a different computer",
+     "Hard disk"
+    ],
+    "correctIndex": 0,
+    "explanation": "Registers sit inside the CPU, then cache, then RAM, then disk."
+   },
+   {
+    "key": "gate-coa-b2",
+    "difficulty": "BEGINNER",
+    "section": "Computer Organization & Architecture",
+    "text": "What does the program counter (PC) hold?",
+    "code": null,
+    "options": [
+     "The result of the last operation",
+     "The current instruction's operands",
+     "The size of the stack",
+     "The address of the next instruction to execute"
+    ],
+    "correctIndex": 3,
+    "explanation": "After each fetch the PC moves to the next instruction, unless a jump or branch changes it."
+   },
+   {
+    "key": "gate-coa-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Computer Organization & Architecture",
+    "text": "A direct-mapped cache has 64 lines. To which line does memory block number 200 map?",
+    "code": null,
+    "options": [
+     "3",
+     "136",
+     "8",
+     "40"
+    ],
+    "correctIndex": 2,
+    "explanation": "Line = block number mod number of lines = 200 mod 64 = 8."
+   },
+   {
+    "key": "gate-coa-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Computer Organization & Architecture",
+    "text": "A 5-stage pipeline executes 100 instructions with no stalls. How many clock cycles does it need?",
+    "code": null,
+    "options": [
+     "104",
+     "500",
+     "105",
+     "100"
+    ],
+    "correctIndex": 0,
+    "explanation": "The first instruction takes k = 5 cycles and each of the other 99 finishes one cycle later: k + n - 1 = 104."
+   },
+   {
+    "key": "gate-coa-a1",
+    "difficulty": "ADVANCED",
+    "section": "Computer Organization & Architecture",
+    "text": "Cache hit ratio is 90%, cache access time is 10 ns and main memory access time is 100 ns. Memory is accessed only after a miss is detected. What is the effective access time in ns?",
+    "code": null,
+    "options": [
+     "19.0",
+     "10.0",
+     "11.0",
+     "20.0"
+    ],
+    "correctIndex": 3,
+    "explanation": "EMAT = 0.9 x 10 + 0.1 x (10 + 100) = 9 + 11 = 20 ns."
+   },
+   {
+    "key": "gate-coa-a2",
+    "difficulty": "ADVANCED",
+    "section": "Computer Organization & Architecture",
+    "text": "How many address bits are needed for a 64 KB byte-addressable memory?",
+    "code": null,
+    "options": [
+     "10",
+     "12",
+     "16",
+     "20"
+    ],
+    "correctIndex": 2,
+    "explanation": "64 KB = 2^16 bytes, so 16 address bits are needed."
+   },
+   {
+    "key": "gate-os-b1",
+    "difficulty": "BEGINNER",
+    "section": "Operating Systems",
+    "text": "What is a process?",
+    "code": null,
+    "options": [
+     "A program in execution",
+     "A kind of compiler",
+     "A piece of hardware",
+     "A file stored on disk"
+    ],
+    "correctIndex": 0,
+    "explanation": "A program is passive code. A process is that code running, with its own state, registers and memory."
+   },
+   {
+    "key": "gate-os-b2",
+    "difficulty": "BEGINNER",
+    "section": "Operating Systems",
+    "text": "Aging is used in scheduling to prevent which problem?",
+    "code": null,
+    "options": [
+     "Fragmentation",
+     "Starvation",
+     "Deadlock",
+     "Thrashing"
+    ],
+    "correctIndex": 1,
+    "explanation": "Aging slowly raises the priority of a process that has waited a long time, so it cannot wait forever."
+   },
+   {
+    "key": "gate-os-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Operating Systems",
+    "text": "Four processes with burst times 8, 4, 2 and 2 arrive together at time 0 and run in this order under FCFS. What is the average waiting time?",
+    "code": null,
+    "options": [
+     "4.0",
+     "6.5",
+     "8.5",
+     "16.0"
+    ],
+    "correctIndex": 2,
+    "explanation": "Waiting times are 0, 8, 12 and 14. The average is 34 / 4 = 8.5."
+   },
+   {
+    "key": "gate-os-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Operating Systems",
+    "text": "Which of these is NOT a necessary condition for deadlock?",
+    "code": null,
+    "options": [
+     "Pre-emption of resources",
+     "Hold and wait",
+     "Circular wait",
+     "Mutual exclusion"
+    ],
+    "correctIndex": 0,
+    "explanation": "The four conditions are mutual exclusion, hold and wait, NO pre-emption and circular wait."
+   },
+   {
+    "key": "gate-os-a1",
+    "difficulty": "ADVANCED",
+    "section": "Operating Systems",
+    "text": "With FIFO page replacement and 3 frames, how many page faults does the reference string 1 2 3 4 1 2 5 1 2 3 4 5 cause?",
+    "code": null,
+    "options": [
+     "9",
+     "12",
+     "10",
+     "8"
+    ],
+    "correctIndex": 0,
+    "explanation": "FIFO gives 9 faults with 3 frames and 10 faults with 4 frames. More frames giving more faults is Belady's anomaly."
+   },
+   {
+    "key": "gate-os-a2",
+    "difficulty": "ADVANCED",
+    "section": "Operating Systems",
+    "text": "A system has 32-bit virtual addresses and 4 KB pages. How many entries does a single-level page table have?",
+    "code": null,
+    "options": [
+     "65536",
+     "4096",
+     "1048576",
+     "32768"
+    ],
+    "correctIndex": 2,
+    "explanation": "The page offset needs 12 bits, so the page number has 32 - 12 = 20 bits and there are 2^20 entries."
+   },
+   {
+    "key": "gate-dbms-b1",
+    "difficulty": "BEGINNER",
+    "section": "Database Management Systems",
+    "text": "What does a primary key do?",
+    "code": null,
+    "options": [
+     "Allows duplicate rows",
+     "Sorts the table",
+     "Links two databases",
+     "Uniquely identifies each row and cannot be NULL"
+    ],
+    "correctIndex": 3,
+    "explanation": "A table has one primary key, chosen from its candidate keys."
+   },
+   {
+    "key": "gate-dbms-b2",
+    "difficulty": "BEGINNER",
+    "section": "Database Management Systems",
+    "text": "In ACID, what does the letter A stand for?",
+    "code": null,
+    "options": [
+     "Atomicity",
+     "Allocation",
+     "Availability",
+     "Authentication"
+    ],
+    "correctIndex": 0,
+    "explanation": "Atomicity means a transaction happens completely or not at all."
+   },
+   {
+    "key": "gate-dbms-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Database Management Systems",
+    "text": "Which normal form removes partial dependencies?",
+    "code": null,
+    "options": [
+     "Second normal form (2NF)",
+     "First normal form (1NF)",
+     "None of them",
+     "Third normal form (3NF)"
+    ],
+    "correctIndex": 0,
+    "explanation": "2NF requires that no non-key attribute depends on only part of a composite key."
+   },
+   {
+    "key": "gate-dbms-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Database Management Systems",
+    "text": "Relation R has 100 tuples and S has 20 tuples. How many tuples are in the Cartesian product R x S?",
+    "code": null,
+    "options": [
+     "80",
+     "120",
+     "2000",
+     "20"
+    ],
+    "correctIndex": 2,
+    "explanation": "The product pairs every tuple of R with every tuple of S: 100 x 20 = 2000."
+   },
+   {
+    "key": "gate-dbms-a1",
+    "difficulty": "ADVANCED",
+    "section": "Database Management Systems",
+    "text": "R(A, B, C, D) has the dependencies A -> B, B -> C and C -> D. What is the candidate key?",
+    "code": null,
+    "options": [
+     "A",
+     "B",
+     "C",
+     "AD"
+    ],
+    "correctIndex": 0,
+    "explanation": "The closure of A is {A, B, C, D}, so A alone determines everything. No other single attribute does, because nothing determines A."
+   },
+   {
+    "key": "gate-dbms-a2",
+    "difficulty": "ADVANCED",
+    "section": "Database Management Systems",
+    "text": "A schedule is conflict serializable if and only if its precedence graph...",
+    "code": null,
+    "options": [
+     "Has a cycle",
+     "Is a complete graph",
+     "Has no cycle",
+     "Has exactly one edge"
+    ],
+    "correctIndex": 2,
+    "explanation": "An acyclic precedence graph can be sorted topologically into an equivalent serial schedule."
+   },
+   {
+    "key": "gate-cn-b1",
+    "difficulty": "BEGINNER",
+    "section": "Computer Networks",
+    "text": "How many layers are there in the OSI model?",
+    "code": null,
+    "options": [
+     "6",
+     "7",
+     "4",
+     "5"
+    ],
+    "correctIndex": 1,
+    "explanation": "Physical, data link, network, transport, session, presentation and application."
+   },
+   {
+    "key": "gate-cn-b2",
+    "difficulty": "BEGINNER",
+    "section": "Computer Networks",
+    "text": "Which transport protocol is connection-oriented and reliable?",
+    "code": null,
+    "options": [
+     "ICMP",
+     "IP",
+     "UDP",
+     "TCP"
+    ],
+    "correctIndex": 3,
+    "explanation": "TCP sets up a connection, acknowledges data and retransmits lost segments."
+   },
+   {
+    "key": "gate-cn-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Computer Networks",
+    "text": "Which class does the IP address 192.168.1.1 belong to?",
+    "code": null,
+    "options": [
+     "Class B",
+     "Class A",
+     "Class D",
+     "Class C"
+    ],
+    "correctIndex": 3,
+    "explanation": "Class C addresses start with 192 to 223 in the first octet."
+   },
+   {
+    "key": "gate-cn-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Computer Networks",
+    "text": "How many usable host addresses does a /26 network have?",
+    "code": null,
+    "options": [
+     "62",
+     "30",
+     "126",
+     "64"
+    ],
+    "correctIndex": 0,
+    "explanation": "A /26 leaves 6 host bits. 2^6 - 2 = 62, because the network and broadcast addresses are not usable."
+   },
+   {
+    "key": "gate-cn-a1",
+    "difficulty": "ADVANCED",
+    "section": "Computer Networks",
+    "text": "How many usable host addresses are there in a /22 network?",
+    "code": null,
+    "options": [
+     "2046",
+     "1022",
+     "1024",
+     "510"
+    ],
+    "correctIndex": 1,
+    "explanation": "22 network bits leave 10 host bits: 2^10 - 2 = 1022."
+   },
+   {
+    "key": "gate-cn-a2",
+    "difficulty": "ADVANCED",
+    "section": "Computer Networks",
+    "text": "What is the order of messages in the TCP three-way handshake?",
+    "code": null,
+    "options": [
+     "SYN, FIN, ACK",
+     "SYN, SYN-ACK, ACK",
+     "ACK, SYN, FIN",
+     "SYN, ACK, SYN-ACK"
+    ],
+    "correctIndex": 1,
+    "explanation": "The client sends SYN, the server replies SYN-ACK, and the client confirms with ACK."
+   },
+   {
+    "key": "gate-toc-b1",
+    "difficulty": "BEGINNER",
+    "section": "Theory of Computation",
+    "text": "Which languages can a DFA and an NFA recognise?",
+    "code": null,
+    "options": [
+     "Only finite languages",
+     "An NFA recognises more languages than a DFA",
+     "A DFA recognises more languages than an NFA",
+     "Both recognise exactly the regular languages"
+    ],
+    "correctIndex": 3,
+    "explanation": "Every NFA can be converted into an equivalent DFA, so they have the same power."
+   },
+   {
+    "key": "gate-toc-b2",
+    "difficulty": "BEGINNER",
+    "section": "Theory of Computation",
+    "text": "Which language is NOT regular?",
+    "code": null,
+    "options": [
+     "{ a^n b^n : n >= 0 }",
+     "(a + b)*",
+     "a* b*",
+     "a(a + b)*"
+    ],
+    "correctIndex": 0,
+    "explanation": "A finite automaton cannot count and compare an unbounded number of a's with b's."
+   },
+   {
+    "key": "gate-toc-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Theory of Computation",
+    "text": "What is the number of states in the minimal DFA for strings over {a, b} that end with 'ab'?",
+    "code": null,
+    "options": [
+     "3",
+     "4",
+     "2",
+     "5"
+    ],
+    "correctIndex": 0,
+    "explanation": "The states are: nothing useful seen, last symbol a, and last two symbols ab (accepting)."
+   },
+   {
+    "key": "gate-toc-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Theory of Computation",
+    "text": "The pumping lemma for regular languages is mainly used to prove that a language...",
+    "code": null,
+    "options": [
+     "Is regular",
+     "Is decidable",
+     "Is not regular",
+     "Is finite"
+    ],
+    "correctIndex": 2,
+    "explanation": "It can only show that a language is NOT regular. It can never prove that a language is regular."
+   },
+   {
+    "key": "gate-toc-a1",
+    "difficulty": "ADVANCED",
+    "section": "Theory of Computation",
+    "text": "Which language is context-free but not regular?",
+    "code": null,
+    "options": [
+     "{ a^n b^n : n >= 0 }",
+     "Strings with an even number of a's",
+     "a* b*",
+     "All strings over {a, b}"
+    ],
+    "correctIndex": 0,
+    "explanation": "A pushdown automaton can use its stack to count the a's and match the b's."
+   },
+   {
+    "key": "gate-toc-a2",
+    "difficulty": "ADVANCED",
+    "section": "Theory of Computation",
+    "text": "What is the status of the halting problem?",
+    "code": null,
+    "options": [
+     "Undecidable",
+     "Regular",
+     "Decidable but exponential",
+     "Decidable in polynomial time"
+    ],
+    "correctIndex": 0,
+    "explanation": "Turing proved that no algorithm can decide, for every program and input, whether the program halts."
+   },
+   {
+    "key": "gate-cd-b1",
+    "difficulty": "BEGINNER",
+    "section": "Compiler Design",
+    "text": "What is the first phase of a compiler?",
+    "code": null,
+    "options": [
+     "Syntax analysis",
+     "Code generation",
+     "Optimisation",
+     "Lexical analysis"
+    ],
+    "correctIndex": 3,
+    "explanation": "The lexical analyser reads the characters and groups them into tokens."
+   },
+   {
+    "key": "gate-cd-b2",
+    "difficulty": "BEGINNER",
+    "section": "Compiler Design",
+    "text": "What does the lexical analyser produce?",
+    "code": null,
+    "options": [
+     "A stream of tokens",
+     "Machine code",
+     "A parse tree",
+     "An optimised program"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tokens are keywords, identifiers, operators, constants and separators."
+   },
+   {
+    "key": "gate-cd-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Compiler Design",
+    "text": "LL(1) is which kind of parser?",
+    "code": null,
+    "options": [
+     "Bottom-up",
+     "Only used for assembly",
+     "Top-down",
+     "Neither, it is a lexer"
+    ],
+    "correctIndex": 2,
+    "explanation": "LL(1) reads Left to right, builds the Leftmost derivation and uses 1 token of lookahead."
+   },
+   {
+    "key": "gate-cd-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Compiler Design",
+    "text": "How many tokens are there in the statement: int a = 5;",
+    "code": null,
+    "options": [
+     "3",
+     "6",
+     "4",
+     "5"
+    ],
+    "correctIndex": 3,
+    "explanation": "The tokens are int, a, =, 5 and ;."
+   },
+   {
+    "key": "gate-cd-a1",
+    "difficulty": "ADVANCED",
+    "section": "Compiler Design",
+    "text": "Which is the most powerful among SLR(1), LALR(1) and canonical LR(1)?",
+    "code": null,
+    "options": [
+     "LALR(1)",
+     "Canonical LR(1)",
+     "SLR(1)",
+     "They are all equal"
+    ],
+    "correctIndex": 1,
+    "explanation": "CLR(1) uses full lookahead information, so it accepts the most grammars, but its tables are largest."
+   },
+   {
+    "key": "gate-cd-a2",
+    "difficulty": "ADVANCED",
+    "section": "Compiler Design",
+    "text": "A grammar is ambiguous if...",
+    "code": null,
+    "options": [
+     "It has no start symbol",
+     "Some string has more than one parse tree",
+     "It has more than one rule",
+     "It is left recursive"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ambiguity means one string can be derived in structurally different ways."
+   },
+   {
+    "key": "gate-algo-b1",
+    "difficulty": "BEGINNER",
+    "section": "Algorithms & Data Structures",
+    "text": "What is the time complexity of binary search on a sorted array of n elements?",
+    "code": null,
+    "options": [
+     "O(log n)",
+     "O(n log n)",
+     "O(1)",
+     "O(n)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Each step halves the search range."
+   },
+   {
+    "key": "gate-algo-b2",
+    "difficulty": "BEGINNER",
+    "section": "Algorithms & Data Structures",
+    "text": "What is the worst-case time complexity of quicksort?",
+    "code": null,
+    "options": [
+     "O(n^2)",
+     "O(n log n)",
+     "O(n)",
+     "O(log n)"
+    ],
+    "correctIndex": 0,
+    "explanation": "It happens when the pivot is always the smallest or largest element, for example on an already sorted array with a naive pivot."
+   },
+   {
+    "key": "gate-algo-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Algorithms & Data Structures",
+    "text": "What does the recurrence T(n) = 2T(n/2) + n solve to?",
+    "code": null,
+    "options": [
+     "Theta(n log n)",
+     "Theta(log n)",
+     "Theta(n^2)",
+     "Theta(n)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Master theorem, case 2: a = 2, b = 2 and f(n) = n = n^(log_b a)."
+   },
+   {
+    "key": "gate-algo-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Algorithms & Data Structures",
+    "text": "What is the maximum number of nodes in a binary tree of height 3 (the root is at height 0)?",
+    "code": null,
+    "options": [
+     "16",
+     "8",
+     "15",
+     "7"
+    ],
+    "correctIndex": 2,
+    "explanation": "The maximum is 2^(h+1) - 1 = 2^4 - 1 = 15."
+   },
+   {
+    "key": "gate-algo-a1",
+    "difficulty": "ADVANCED",
+    "section": "Algorithms & Data Structures",
+    "text": "Which statement about Dijkstra's algorithm is correct?",
+    "code": null,
+    "options": [
+     "It can give wrong answers when some edge weights are negative",
+     "It is used only on trees",
+     "It works for all graphs, including negative cycles",
+     "It runs in O(1) time"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dijkstra assumes that once a vertex is finalised its distance cannot improve, which a negative edge can break. Use Bellman-Ford instead."
+   },
+   {
+    "key": "gate-algo-a2",
+    "difficulty": "ADVANCED",
+    "section": "Algorithms & Data Structures",
+    "text": "How many edges does the complete graph K6 have?",
+    "code": null,
+    "options": [
+     "15",
+     "12",
+     "36",
+     "30"
+    ],
+    "correctIndex": 0,
+    "explanation": "A complete graph on n vertices has n(n - 1) / 2 edges: 6 x 5 / 2 = 15."
+   },
+   {
+    "key": "gate-dm-b1",
+    "difficulty": "BEGINNER",
+    "section": "Discrete Mathematics & Probability",
+    "text": "How many subsets does a set with 5 elements have?",
+    "code": null,
+    "options": [
+     "16",
+     "32",
+     "25",
+     "10"
+    ],
+    "correctIndex": 1,
+    "explanation": "A set of n elements has 2^n subsets: 2^5 = 32."
+   },
+   {
+    "key": "gate-dm-b2",
+    "difficulty": "BEGINNER",
+    "section": "Discrete Mathematics & Probability",
+    "text": "Which formula is correct for any two events A and B?",
+    "code": null,
+    "options": [
+     "P(A or B) = P(A) - P(B)",
+     "P(A or B) = P(A) + P(B) - P(A and B)",
+     "P(A or B) = P(A) / P(B)",
+     "P(A or B) = P(A) x P(B)"
+    ],
+    "correctIndex": 1,
+    "explanation": "We subtract the overlap, because it was counted twice."
+   },
+   {
+    "key": "gate-dm-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Discrete Mathematics & Probability",
+    "text": "In how many ways can we choose 3 items from 10?",
+    "code": null,
+    "options": [
+     "720",
+     "30",
+     "120",
+     "1000"
+    ],
+    "correctIndex": 2,
+    "explanation": "C(10, 3) = 10 x 9 x 8 / (3 x 2 x 1) = 120."
+   },
+   {
+    "key": "gate-dm-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Discrete Mathematics & Probability",
+    "text": "Two fair coins are tossed. What is the probability of getting at least one head?",
+    "code": null,
+    "options": [
+     "2/3",
+     "1/4",
+     "3/4",
+     "1/2"
+    ],
+    "correctIndex": 2,
+    "explanation": "P(no head) = 1/4, so P(at least one head) = 1 - 1/4 = 3/4."
+   },
+   {
+    "key": "gate-dm-a1",
+    "difficulty": "ADVANCED",
+    "section": "Discrete Mathematics & Probability",
+    "text": "In how many ways can a committee of 3 be chosen from 8 people?",
+    "code": null,
+    "options": [
+     "512",
+     "336",
+     "24",
+     "56"
+    ],
+    "correctIndex": 3,
+    "explanation": "C(8, 3) = 8 x 7 x 6 / 6 = 56."
+   },
+   {
+    "key": "gate-dm-a2",
+    "difficulty": "ADVANCED",
+    "section": "Discrete Mathematics & Probability",
+    "text": "How many different binary relations exist on a set with 2 elements?",
+    "code": null,
+    "options": [
+     "32",
+     "16",
+     "4",
+     "8"
+    ],
+    "correctIndex": 1,
+    "explanation": "A relation is a subset of A x A, which has 4 pairs, so there are 2^4 = 16 relations."
+   },
+   {
+    "key": "gate-em-b1",
+    "difficulty": "BEGINNER",
+    "section": "Engineering Mathematics",
+    "text": "What is the determinant of the 3 x 3 identity matrix?",
+    "code": null,
+    "options": [
+     "3",
+     "1",
+     "0",
+     "-1"
+    ],
+    "correctIndex": 1,
+    "explanation": "The determinant of an identity matrix is 1."
+   },
+   {
+    "key": "gate-em-b2",
+    "difficulty": "BEGINNER",
+    "section": "Engineering Mathematics",
+    "text": "What is the rank of a 3 x 3 zero matrix?",
+    "code": null,
+    "options": [
+     "3",
+     "1",
+     "Undefined",
+     "0"
+    ],
+    "correctIndex": 3,
+    "explanation": "There is no non-zero row, so the rank is 0."
+   },
+   {
+    "key": "gate-em-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Engineering Mathematics",
+    "text": "What is the sum of the eigenvalues of the matrix [[4, 1], [2, 3]]?",
+    "code": null,
+    "options": [
+     "5",
+     "12",
+     "7",
+     "10"
+    ],
+    "correctIndex": 2,
+    "explanation": "The sum of the eigenvalues equals the trace: 4 + 3 = 7."
+   },
+   {
+    "key": "gate-em-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Engineering Mathematics",
+    "text": "What is the derivative of x^3 with respect to x?",
+    "code": null,
+    "options": [
+     "3x",
+     "x^4 / 4",
+     "x^2",
+     "3x^2"
+    ],
+    "correctIndex": 3,
+    "explanation": "Power rule: d/dx x^n = n x^(n-1)."
+   },
+   {
+    "key": "gate-em-a1",
+    "difficulty": "ADVANCED",
+    "section": "Engineering Mathematics",
+    "text": "What is the determinant of the matrix [[1, 2], [3, 4]]?",
+    "code": null,
+    "options": [
+     "10",
+     "-2",
+     "-10",
+     "2"
+    ],
+    "correctIndex": 1,
+    "explanation": "ad - bc = 1 x 4 - 2 x 3 = -2."
+   },
+   {
+    "key": "gate-em-a2",
+    "difficulty": "ADVANCED",
+    "section": "Engineering Mathematics",
+    "text": "What is the value of the integral of x dx from 0 to 1?",
+    "code": null,
+    "options": [
+     "1/2",
+     "2",
+     "1",
+     "1/3"
+    ],
+    "correctIndex": 0,
+    "explanation": "The antiderivative is x^2 / 2, evaluated from 0 to 1 gives 1/2."
+   }
+  ]
+ },
+ {
+  "code": "quant",
+  "name": "Quantitative Aptitude (Exams)",
+  "track": "SOFT_SKILLS",
+  "examPrep": true,
+  "blurb": "Number system, percentages, ratio, time and work, interest, probability and data interpretation for banking, SSC and state exams.",
+  "notes": [
+   "Learn tables up to 20, squares up to 30 and cubes up to 15. Speed in calculation decides the score.",
+   "Percentage, ratio and average questions are the base of most other topics.",
+   "Use the options: estimate first, then check which option fits.",
+   "Attempt the questions you are sure of first, and keep the hard ones for the end."
+  ],
+  "questions": [
+   {
+    "key": "quant-number-b1",
+    "difficulty": "BEGINNER",
+    "section": "Number System & Simplification",
+    "text": "What is the LCM of 12 and 18?",
+    "code": null,
+    "options": [
+     "54",
+     "72",
+     "6",
+     "36"
+    ],
+    "correctIndex": 3,
+    "explanation": "12 = 2^2 x 3 and 18 = 2 x 3^2. The LCM takes the highest powers: 2^2 x 3^2 = 36."
+   },
+   {
+    "key": "quant-number-b2",
+    "difficulty": "BEGINNER",
+    "section": "Number System & Simplification",
+    "text": "What is the HCF of 36 and 48?",
+    "code": null,
+    "options": [
+     "24",
+     "144",
+     "12",
+     "6"
+    ],
+    "correctIndex": 2,
+    "explanation": "The common prime factors are 2^2 x 3 = 12."
+   },
+   {
+    "key": "quant-number-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Number System & Simplification",
+    "text": "What is the sum of the first 20 natural numbers?",
+    "code": null,
+    "options": [
+     "190",
+     "200",
+     "210",
+     "420"
+    ],
+    "correctIndex": 2,
+    "explanation": "n(n + 1) / 2 = 20 x 21 / 2 = 210."
+   },
+   {
+    "key": "quant-number-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Number System & Simplification",
+    "text": "What is the remainder when 2^10 is divided by 7?",
+    "code": null,
+    "options": [
+     "2",
+     "1",
+     "3",
+     "4"
+    ],
+    "correctIndex": 0,
+    "explanation": "2^10 = 1024 = 7 x 146 + 2. The powers of 2 repeat their remainders 2, 4, 1 every 3 steps, and 10 leaves 1 over, which gives 2."
+   },
+   {
+    "key": "quant-number-a1",
+    "difficulty": "ADVANCED",
+    "section": "Number System & Simplification",
+    "text": "How many prime numbers are there from 1 to 30?",
+    "code": null,
+    "options": [
+     "11",
+     "8",
+     "10",
+     "9"
+    ],
+    "correctIndex": 2,
+    "explanation": "They are 2, 3, 5, 7, 11, 13, 17, 19, 23 and 29."
+   },
+   {
+    "key": "quant-number-a2",
+    "difficulty": "ADVANCED",
+    "section": "Number System & Simplification",
+    "text": "What is the unit digit of 7^123?",
+    "code": null,
+    "options": [
+     "1",
+     "3",
+     "7",
+     "9"
+    ],
+    "correctIndex": 1,
+    "explanation": "The unit digits of the powers of 7 repeat 7, 9, 3, 1. Since 123 leaves remainder 3 when divided by 4, the digit is the 3rd one: 3."
+   },
+   {
+    "key": "quant-percent-b1",
+    "difficulty": "BEGINNER",
+    "section": "Percentage, Profit & Loss",
+    "text": "What is 25% of 480?",
+    "code": null,
+    "options": [
+     "120",
+     "100",
+     "96",
+     "240"
+    ],
+    "correctIndex": 0,
+    "explanation": "25% = 1/4, and 480 / 4 = 120."
+   },
+   {
+    "key": "quant-percent-b2",
+    "difficulty": "BEGINNER",
+    "section": "Percentage, Profit & Loss",
+    "text": "An article is bought for ₹200 and sold for ₹250. What is the profit percentage?",
+    "code": null,
+    "options": [
+     "25",
+     "30",
+     "20",
+     "50"
+    ],
+    "correctIndex": 0,
+    "explanation": "Profit = 50 and profit % = 50 / 200 x 100 = 25%."
+   },
+   {
+    "key": "quant-percent-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Percentage, Profit & Loss",
+    "text": "A price rises by 10% and then falls by 10%. What is the net percentage change (a negative number means a decrease)?",
+    "code": null,
+    "options": [
+     "-10",
+     "0",
+     "-1",
+     "1"
+    ],
+    "correctIndex": 2,
+    "explanation": "1.10 x 0.90 = 0.99, so the price is 1% lower than at the start."
+   },
+   {
+    "key": "quant-percent-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Percentage, Profit & Loss",
+    "text": "The marked price is ₹500 and the shopkeeper gives a 20% discount. The article cost ₹320. What is the profit percentage?",
+    "code": null,
+    "options": [
+     "40",
+     "25",
+     "30",
+     "20"
+    ],
+    "correctIndex": 1,
+    "explanation": "Selling price = 500 x 0.8 = ₹400. Profit = 80, and 80 / 320 x 100 = 25%."
+   },
+   {
+    "key": "quant-percent-a1",
+    "difficulty": "ADVANCED",
+    "section": "Percentage, Profit & Loss",
+    "text": "Two successive discounts of 10% and 20% equal a single discount of what percentage?",
+    "code": null,
+    "options": [
+     "30",
+     "28",
+     "27",
+     "25"
+    ],
+    "correctIndex": 1,
+    "explanation": "After both discounts the price is 0.9 x 0.8 = 0.72 of the original, so the discount is 28%."
+   },
+   {
+    "key": "quant-percent-a2",
+    "difficulty": "ADVANCED",
+    "section": "Percentage, Profit & Loss",
+    "text": "A town's population of 10,000 grows 10% every year. What is the population after 2 years?",
+    "code": null,
+    "options": [
+     "11000",
+     "12200",
+     "12000",
+     "12100"
+    ],
+    "correctIndex": 3,
+    "explanation": "10,000 x 1.1 x 1.1 = 12,100."
+   },
+   {
+    "key": "quant-ratio-b1",
+    "difficulty": "BEGINNER",
+    "section": "Ratio, Proportion & Partnership",
+    "text": "₹120 is divided in the ratio 2 : 3. What is the larger share?",
+    "code": null,
+    "options": [
+     "72",
+     "80",
+     "60",
+     "48"
+    ],
+    "correctIndex": 0,
+    "explanation": "The total is 5 parts, one part is 24, and the larger share is 3 x 24 = 72."
+   },
+   {
+    "key": "quant-ratio-b2",
+    "difficulty": "BEGINNER",
+    "section": "Ratio, Proportion & Partnership",
+    "text": "If a : b = 2 : 3 and b : c = 4 : 5, what is a : b : c?",
+    "code": null,
+    "options": [
+     "8 : 12 : 15",
+     "8 : 12 : 5",
+     "2 : 3 : 5",
+     "6 : 9 : 15"
+    ],
+    "correctIndex": 0,
+    "explanation": "Make b equal in both ratios: a : b = 8 : 12 and b : c = 12 : 15, so a : b : c = 8 : 12 : 15."
+   },
+   {
+    "key": "quant-ratio-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Ratio, Proportion & Partnership",
+    "text": "A and B invest ₹6,000 and ₹9,000 for the same time. The profit is ₹5,000. What is B's share?",
+    "code": null,
+    "options": [
+     "3500",
+     "2000",
+     "2500",
+     "3000"
+    ],
+    "correctIndex": 3,
+    "explanation": "The investments are in the ratio 2 : 3, so B gets 3/5 of ₹5,000 = ₹3,000."
+   },
+   {
+    "key": "quant-ratio-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Ratio, Proportion & Partnership",
+    "text": "What is the fourth proportional to 3, 6 and 9?",
+    "code": null,
+    "options": [
+     "27",
+     "12",
+     "15",
+     "18"
+    ],
+    "correctIndex": 3,
+    "explanation": "3 : 6 = 9 : x, so x = 6 x 9 / 3 = 18."
+   },
+   {
+    "key": "quant-ratio-a1",
+    "difficulty": "ADVANCED",
+    "section": "Ratio, Proportion & Partnership",
+    "text": "A invests ₹4,000 for 12 months and B invests ₹6,000 for 8 months. The profit is ₹9,600. What is A's share?",
+    "code": null,
+    "options": [
+     "4800",
+     "5200",
+     "6000",
+     "4000"
+    ],
+    "correctIndex": 0,
+    "explanation": "Capital x time: A = 48,000 and B = 48,000, which is a 1 : 1 ratio, so A gets half."
+   },
+   {
+    "key": "quant-ratio-a2",
+    "difficulty": "ADVANCED",
+    "section": "Ratio, Proportion & Partnership",
+    "text": "The ages of two people are in the ratio 3 : 5 and their total is 40 years. What is the age of the younger person?",
+    "code": null,
+    "options": [
+     "12",
+     "24",
+     "18",
+     "15"
+    ],
+    "correctIndex": 3,
+    "explanation": "The total is 8 parts, one part is 5 years, and the younger person is 3 x 5 = 15."
+   },
+   {
+    "key": "quant-work-b1",
+    "difficulty": "BEGINNER",
+    "section": "Time, Work, Speed & Mixtures",
+    "text": "A can finish a job in 10 days and B in 15 days. In how many days can they finish it together?",
+    "code": null,
+    "options": [
+     "12",
+     "5",
+     "25",
+     "6"
+    ],
+    "correctIndex": 3,
+    "explanation": "Together they do 1/10 + 1/15 = 1/6 of the job per day, so they need 6 days."
+   },
+   {
+    "key": "quant-work-b2",
+    "difficulty": "BEGINNER",
+    "section": "Time, Work, Speed & Mixtures",
+    "text": "A car runs at 60 km/h for 3.5 hours. How far does it travel (in km)?",
+    "code": null,
+    "options": [
+     "200",
+     "240",
+     "180",
+     "210"
+    ],
+    "correctIndex": 3,
+    "explanation": "Distance = speed x time = 60 x 3.5 = 210 km."
+   },
+   {
+    "key": "quant-work-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Time, Work, Speed & Mixtures",
+    "text": "A 150 m long train runs at 54 km/h. How many seconds does it take to cross a pole?",
+    "code": null,
+    "options": [
+     "10",
+     "15",
+     "27",
+     "9"
+    ],
+    "correctIndex": 0,
+    "explanation": "54 km/h = 54 x 5/18 = 15 m/s. Time = 150 / 15 = 10 seconds."
+   },
+   {
+    "key": "quant-work-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Time, Work, Speed & Mixtures",
+    "text": "A boat goes 15 km/h in still water and the stream flows at 5 km/h. How many hours does it need to go 40 km downstream?",
+    "code": null,
+    "options": [
+     "4",
+     "2.5",
+     "3",
+     "2"
+    ],
+    "correctIndex": 3,
+    "explanation": "The downstream speed is 15 + 5 = 20 km/h, and 40 / 20 = 2 hours."
+   },
+   {
+    "key": "quant-work-a1",
+    "difficulty": "ADVANCED",
+    "section": "Time, Work, Speed & Mixtures",
+    "text": "30 kg of rice at ₹40/kg is mixed with 20 kg of rice at ₹60/kg. What is the cost per kg of the mixture (in ₹)?",
+    "code": null,
+    "options": [
+     "50",
+     "45",
+     "48",
+     "52"
+    ],
+    "correctIndex": 2,
+    "explanation": "Total cost = 1200 + 1200 = ₹2,400 for 50 kg, so ₹48/kg."
+   },
+   {
+    "key": "quant-work-a2",
+    "difficulty": "ADVANCED",
+    "section": "Time, Work, Speed & Mixtures",
+    "text": "A father is 3 times as old as his son. After 10 years he will be twice as old. How old is the son now?",
+    "code": null,
+    "options": [
+     "15",
+     "8",
+     "10",
+     "12"
+    ],
+    "correctIndex": 2,
+    "explanation": "Let the son be x years: 3x + 10 = 2(x + 10), which gives x = 10 (father 30)."
+   },
+   {
+    "key": "quant-interest-b1",
+    "difficulty": "BEGINNER",
+    "section": "Simple & Compound Interest",
+    "text": "What is the simple interest on ₹5,000 at 8% per year for 3 years (in ₹)?",
+    "code": null,
+    "options": [
+     "1500",
+     "1200",
+     "1000",
+     "1400"
+    ],
+    "correctIndex": 1,
+    "explanation": "SI = P x R x T / 100 = 5000 x 8 x 3 / 100 = ₹1,200."
+   },
+   {
+    "key": "quant-interest-b2",
+    "difficulty": "BEGINNER",
+    "section": "Simple & Compound Interest",
+    "text": "What is the amount if ₹1,000 earns simple interest at 10% per year for 2 years (in ₹)?",
+    "code": null,
+    "options": [
+     "1200",
+     "1020",
+     "1210",
+     "1100"
+    ],
+    "correctIndex": 0,
+    "explanation": "Interest = ₹200, so the amount is 1000 + 200 = ₹1,200."
+   },
+   {
+    "key": "quant-interest-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Simple & Compound Interest",
+    "text": "What is the compound interest on ₹10,000 at 10% per year for 2 years (in ₹)?",
+    "code": null,
+    "options": [
+     "2200",
+     "2100",
+     "2000",
+     "1100"
+    ],
+    "correctIndex": 1,
+    "explanation": "Amount = 10,000 x 1.1 x 1.1 = 12,100, so the interest is ₹2,100."
+   },
+   {
+    "key": "quant-interest-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Simple & Compound Interest",
+    "text": "What is the difference between compound and simple interest on ₹5,000 at 10% for 2 years (in ₹)?",
+    "code": null,
+    "options": [
+     "100",
+     "50",
+     "500",
+     "25"
+    ],
+    "correctIndex": 1,
+    "explanation": "CI = 1,050 and SI = 1,000, so the difference is ₹50. The shortcut is P x (R/100)^2 = 5000 x 0.01 = 50."
+   },
+   {
+    "key": "quant-interest-a1",
+    "difficulty": "ADVANCED",
+    "section": "Simple & Compound Interest",
+    "text": "A sum doubles in 5 years at simple interest. What is the rate of interest per year (in %)?",
+    "code": null,
+    "options": [
+     "25",
+     "15",
+     "20",
+     "10"
+    ],
+    "correctIndex": 2,
+    "explanation": "The interest equals the principal in 5 years, so the rate is 100 / 5 = 20% a year."
+   },
+   {
+    "key": "quant-interest-a2",
+    "difficulty": "ADVANCED",
+    "section": "Simple & Compound Interest",
+    "text": "At 10% simple interest per year, in how many years does a sum become three times itself?",
+    "code": null,
+    "options": [
+     "10",
+     "15",
+     "20",
+     "30"
+    ],
+    "correctIndex": 2,
+    "explanation": "It must earn 200% of the principal. 200 / 10 = 20 years."
+   },
+   {
+    "key": "quant-pnc-b1",
+    "difficulty": "BEGINNER",
+    "section": "Permutation, Combination & Probability",
+    "text": "In how many ways can the letters of the word CAT be arranged?",
+    "code": null,
+    "options": [
+     "6",
+     "12",
+     "9",
+     "3"
+    ],
+    "correctIndex": 0,
+    "explanation": "3 different letters give 3! = 6 arrangements."
+   },
+   {
+    "key": "quant-pnc-b2",
+    "difficulty": "BEGINNER",
+    "section": "Permutation, Combination & Probability",
+    "text": "What is the probability of getting an even number when a fair die is rolled?",
+    "code": null,
+    "options": [
+     "1/6",
+     "1/3",
+     "2/3",
+     "1/2"
+    ],
+    "correctIndex": 3,
+    "explanation": "The even faces are 2, 4 and 6, which is 3 out of 6."
+   },
+   {
+    "key": "quant-pnc-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Permutation, Combination & Probability",
+    "text": "In how many ways can the letters of the word LEVEL be arranged?",
+    "code": null,
+    "options": [
+     "30",
+     "60",
+     "120",
+     "15"
+    ],
+    "correctIndex": 0,
+    "explanation": "5 letters with L repeated twice and E repeated twice: 5! / (2! x 2!) = 120 / 4 = 30."
+   },
+   {
+    "key": "quant-pnc-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Permutation, Combination & Probability",
+    "text": "Two fair dice are rolled. What is the probability that the sum is 7?",
+    "code": null,
+    "options": [
+     "7/36",
+     "1/6",
+     "1/12",
+     "1/9"
+    ],
+    "correctIndex": 1,
+    "explanation": "There are 6 ways to make 7 (1+6, 2+5, 3+4 and the reverses) out of 36."
+   },
+   {
+    "key": "quant-pnc-a1",
+    "difficulty": "ADVANCED",
+    "section": "Permutation, Combination & Probability",
+    "text": "In how many ways can 2 men and 2 women be chosen from 5 men and 4 women?",
+    "code": null,
+    "options": [
+     "60",
+     "120",
+     "20",
+     "90"
+    ],
+    "correctIndex": 0,
+    "explanation": "C(5, 2) x C(4, 2) = 10 x 6 = 60."
+   },
+   {
+    "key": "quant-pnc-a2",
+    "difficulty": "ADVANCED",
+    "section": "Permutation, Combination & Probability",
+    "text": "One card is drawn from a standard deck of 52. What is the probability that it is a king or a heart?",
+    "code": null,
+    "options": [
+     "4/13",
+     "1/4",
+     "3/13",
+     "17/52"
+    ],
+    "correctIndex": 0,
+    "explanation": "There are 13 hearts and 3 more kings (the king of hearts is already counted): 16 / 52 = 4/13."
+   },
+   {
+    "key": "quant-di-b1",
+    "difficulty": "BEGINNER",
+    "section": "Averages, Data Interpretation & Mensuration",
+    "text": "What is the average of 10, 20, 30, 40 and 50?",
+    "code": null,
+    "options": [
+     "30",
+     "35",
+     "25",
+     "150"
+    ],
+    "correctIndex": 0,
+    "explanation": "The sum is 150 and 150 / 5 = 30."
+   },
+   {
+    "key": "quant-di-b2",
+    "difficulty": "BEGINNER",
+    "section": "Averages, Data Interpretation & Mensuration",
+    "text": "What is the area of a rectangle that is 12 m long and 8 m wide (in square metres)?",
+    "code": null,
+    "options": [
+     "48",
+     "40",
+     "20",
+     "96"
+    ],
+    "correctIndex": 3,
+    "explanation": "Area = length x width = 12 x 8 = 96."
+   },
+   {
+    "key": "quant-di-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Averages, Data Interpretation & Mensuration",
+    "text": "Sales in a table are 120 in January, 150 in February and 180 in March. What is the percentage increase from January to March?",
+    "code": null,
+    "options": [
+     "30",
+     "60",
+     "50",
+     "25"
+    ],
+    "correctIndex": 2,
+    "explanation": "The increase is 60, and 60 / 120 x 100 = 50%."
+   },
+   {
+    "key": "quant-di-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Averages, Data Interpretation & Mensuration",
+    "text": "What is the area of a circle of radius 7 cm? (Use pi = 22/7.)",
+    "code": null,
+    "options": [
+     "49",
+     "308",
+     "154",
+     "44"
+    ],
+    "correctIndex": 2,
+    "explanation": "Area = (22/7) x 7 x 7 = 154 square cm."
+   },
+   {
+    "key": "quant-di-a1",
+    "difficulty": "ADVANCED",
+    "section": "Averages, Data Interpretation & Mensuration",
+    "text": "The average of 5 numbers is 20. When one number is removed, the average of the remaining 4 is 18. What is the number that was removed?",
+    "code": null,
+    "options": [
+     "22",
+     "28",
+     "38",
+     "30"
+    ],
+    "correctIndex": 1,
+    "explanation": "The total of the 5 numbers is 100 and the total of the other 4 is 72, so the removed number is 100 - 72 = 28."
+   },
+   {
+    "key": "quant-di-a2",
+    "difficulty": "ADVANCED",
+    "section": "Averages, Data Interpretation & Mensuration",
+    "text": "What is the total surface area of a cuboid that is 5 cm long, 4 cm wide and 3 cm high (in square cm)?",
+    "code": null,
+    "options": [
+     "120",
+     "94",
+     "60",
+     "47"
+    ],
+    "correctIndex": 1,
+    "explanation": "2(lw + wh + lh) = 2(20 + 12 + 15) = 94."
+   }
+  ]
+ },
+ {
+  "code": "eng",
+  "name": "English for Competitive Exams",
+  "track": "SOFT_SKILLS",
+  "examPrep": true,
+  "blurb": "Grammar, vocabulary, idioms, error spotting, prepositions and spelling for banking, SSC and state exams.",
+  "notes": [
+   "Learn the fixed preposition pairs (afraid of, good at, fond of). They are asked again and again.",
+   "Read an English newspaper editorial daily to build vocabulary and reading speed.",
+   "In error-spotting questions, check subject-verb agreement and tense first.",
+   "Keep a notebook of new words with a sentence of your own for each."
+  ],
+  "questions": [
+   {
+    "key": "eng-grammar-b1",
+    "difficulty": "BEGINNER",
+    "section": "Grammar & Sentence Usage",
+    "text": "Choose the correct word: She ___ to school every day.",
+    "code": null,
+    "options": [
+     "gone",
+     "go",
+     "going",
+     "goes"
+    ],
+    "correctIndex": 3,
+    "explanation": "A singular subject (she) takes the -s form of the verb in the present simple."
+   },
+   {
+    "key": "eng-grammar-b2",
+    "difficulty": "BEGINNER",
+    "section": "Grammar & Sentence Usage",
+    "text": "Choose the correct article: He is ___ honest man.",
+    "code": null,
+    "options": [
+     "the",
+     "an",
+     "a",
+     "no article"
+    ],
+    "correctIndex": 1,
+    "explanation": "Honest begins with a vowel sound (the h is silent), so we use 'an'."
+   },
+   {
+    "key": "eng-grammar-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Grammar & Sentence Usage",
+    "text": "Neither of the two boys ___ submitted the work.",
+    "code": null,
+    "options": [
+     "have",
+     "are",
+     "were",
+     "has"
+    ],
+    "correctIndex": 3,
+    "explanation": "Neither is singular, so it takes a singular verb."
+   },
+   {
+    "key": "eng-grammar-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Grammar & Sentence Usage",
+    "text": "He has been living in this city ___ 2015.",
+    "code": null,
+    "options": [
+     "for",
+     "by",
+     "from",
+     "since"
+    ],
+    "correctIndex": 3,
+    "explanation": "We use 'since' with a point in time and 'for' with a length of time."
+   },
+   {
+    "key": "eng-grammar-a1",
+    "difficulty": "ADVANCED",
+    "section": "Grammar & Sentence Usage",
+    "text": "If I ___ you, I would apologise.",
+    "code": null,
+    "options": [
+     "were",
+     "was",
+     "am",
+     "will be"
+    ],
+    "correctIndex": 0,
+    "explanation": "In an unreal condition we use 'were' for every person."
+   },
+   {
+    "key": "eng-grammar-a2",
+    "difficulty": "ADVANCED",
+    "section": "Grammar & Sentence Usage",
+    "text": "Hardly had he reached the station ___ the train left.",
+    "code": null,
+    "options": [
+     "while",
+     "then",
+     "than",
+     "when"
+    ],
+    "correctIndex": 3,
+    "explanation": "'Hardly' and 'scarcely' go with 'when'. 'No sooner' goes with 'than'."
+   },
+   {
+    "key": "eng-vocab-b1",
+    "difficulty": "BEGINNER",
+    "section": "Synonyms & Antonyms",
+    "text": "Choose the synonym of RAPID.",
+    "code": null,
+    "options": [
+     "Slow",
+     "Late",
+     "Weak",
+     "Quick"
+    ],
+    "correctIndex": 3,
+    "explanation": "Rapid means fast, which is the same as quick."
+   },
+   {
+    "key": "eng-vocab-b2",
+    "difficulty": "BEGINNER",
+    "section": "Synonyms & Antonyms",
+    "text": "Choose the antonym of BRAVE.",
+    "code": null,
+    "options": [
+     "Cowardly",
+     "Bold",
+     "Fearless",
+     "Strong"
+    ],
+    "correctIndex": 0,
+    "explanation": "Brave means courageous. The opposite is cowardly."
+   },
+   {
+    "key": "eng-vocab-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Synonyms & Antonyms",
+    "text": "Choose the synonym of ABUNDANT.",
+    "code": null,
+    "options": [
+     "Costly",
+     "Rare",
+     "Limited",
+     "Plentiful"
+    ],
+    "correctIndex": 3,
+    "explanation": "Abundant means existing in large quantities."
+   },
+   {
+    "key": "eng-vocab-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Synonyms & Antonyms",
+    "text": "Choose the antonym of TRANSPARENT.",
+    "code": null,
+    "options": [
+     "Clear",
+     "Visible",
+     "Thin",
+     "Opaque"
+    ],
+    "correctIndex": 3,
+    "explanation": "Transparent lets light pass through. Opaque does not."
+   },
+   {
+    "key": "eng-vocab-a1",
+    "difficulty": "ADVANCED",
+    "section": "Synonyms & Antonyms",
+    "text": "Choose the synonym of EPHEMERAL.",
+    "code": null,
+    "options": [
+     "Powerful",
+     "Eternal",
+     "Short-lived",
+     "Hidden"
+    ],
+    "correctIndex": 2,
+    "explanation": "Ephemeral describes something that lasts only for a very short time."
+   },
+   {
+    "key": "eng-vocab-a2",
+    "difficulty": "ADVANCED",
+    "section": "Synonyms & Antonyms",
+    "text": "Choose the antonym of BENEVOLENT.",
+    "code": null,
+    "options": [
+     "Malevolent",
+     "Kind",
+     "Cheerful",
+     "Generous"
+    ],
+    "correctIndex": 0,
+    "explanation": "Benevolent means wishing to do good. Malevolent means wishing to do harm."
+   },
+   {
+    "key": "eng-oneword-b1",
+    "difficulty": "BEGINNER",
+    "section": "One-word Substitutes & Idioms",
+    "text": "One word for: a person who writes books.",
+    "code": null,
+    "options": [
+     "Author",
+     "Printer",
+     "Editor",
+     "Reader"
+    ],
+    "correctIndex": 0,
+    "explanation": "An author writes books."
+   },
+   {
+    "key": "eng-oneword-b2",
+    "difficulty": "BEGINNER",
+    "section": "One-word Substitutes & Idioms",
+    "text": "What does the idiom 'a piece of cake' mean?",
+    "code": null,
+    "options": [
+     "Something sweet",
+     "Something very easy",
+     "A difficult task",
+     "A small gift"
+    ],
+    "correctIndex": 1,
+    "explanation": "If a task is a piece of cake, it is very easy."
+   },
+   {
+    "key": "eng-oneword-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "One-word Substitutes & Idioms",
+    "text": "One word for: a person who knows everything.",
+    "code": null,
+    "options": [
+     "Omniscient",
+     "Omnipotent",
+     "Ominous",
+     "Omnivorous"
+    ],
+    "correctIndex": 0,
+    "explanation": "Omniscient means all-knowing. Omnipotent means all-powerful."
+   },
+   {
+    "key": "eng-oneword-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "One-word Substitutes & Idioms",
+    "text": "What does 'break the ice' mean?",
+    "code": null,
+    "options": [
+     "To end a friendship",
+     "To start a conversation and ease the tension",
+     "To refuse an offer",
+     "To break something cold"
+    ],
+    "correctIndex": 1,
+    "explanation": "It means to say or do something that makes people feel relaxed at a first meeting."
+   },
+   {
+    "key": "eng-oneword-a1",
+    "difficulty": "ADVANCED",
+    "section": "One-word Substitutes & Idioms",
+    "text": "One word for: the study of ancient human history through objects dug from the ground.",
+    "code": null,
+    "options": [
+     "Archaeology",
+     "Geology",
+     "Anthropology",
+     "Astrology"
+    ],
+    "correctIndex": 0,
+    "explanation": "Archaeologists study human history through excavated remains."
+   },
+   {
+    "key": "eng-oneword-a2",
+    "difficulty": "ADVANCED",
+    "section": "One-word Substitutes & Idioms",
+    "text": "What does 'to burn the midnight oil' mean?",
+    "code": null,
+    "options": [
+     "To cause a fire",
+     "To work late into the night",
+     "To cook at night",
+     "To waste fuel"
+    ],
+    "correctIndex": 1,
+    "explanation": "The phrase comes from the time when people worked at night by the light of oil lamps."
+   },
+   {
+    "key": "eng-errors-b1",
+    "difficulty": "BEGINNER",
+    "section": "Error Spotting & Sentence Correction",
+    "text": "Choose the correct sentence.",
+    "code": null,
+    "options": [
+     "He don't like tea.",
+     "He not like tea.",
+     "He doesn't like tea.",
+     "He didn't likes tea."
+    ],
+    "correctIndex": 2,
+    "explanation": "With he, she and it we use 'doesn't'."
+   },
+   {
+    "key": "eng-errors-b2",
+    "difficulty": "BEGINNER",
+    "section": "Error Spotting & Sentence Correction",
+    "text": "Choose the correct sentence.",
+    "code": null,
+    "options": [
+     "I am good with maths.",
+     "I am good on maths.",
+     "I am good at maths.",
+     "I am good in maths."
+    ],
+    "correctIndex": 2,
+    "explanation": "The fixed phrase is 'good at' a subject or skill."
+   },
+   {
+    "key": "eng-errors-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Error Spotting & Sentence Correction",
+    "text": "Choose the correct sentence.",
+    "code": null,
+    "options": [
+     "The newses are good.",
+     "The news are good.",
+     "The news is good.",
+     "The news were good."
+    ],
+    "correctIndex": 2,
+    "explanation": "News is an uncountable noun and takes a singular verb."
+   },
+   {
+    "key": "eng-errors-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Error Spotting & Sentence Correction",
+    "text": "Choose the correct sentence.",
+    "code": null,
+    "options": [
+     "She is senior to me.",
+     "She is senior of me.",
+     "She is senior from me.",
+     "She is senior than me."
+    ],
+    "correctIndex": 0,
+    "explanation": "Senior, junior, superior and inferior are followed by 'to', not 'than'."
+   },
+   {
+    "key": "eng-errors-a1",
+    "difficulty": "ADVANCED",
+    "section": "Error Spotting & Sentence Correction",
+    "text": "Choose the correct sentence.",
+    "code": null,
+    "options": [
+     "He insisted at going.",
+     "He insisted for going.",
+     "He insisted on going.",
+     "He insisted to go."
+    ],
+    "correctIndex": 2,
+    "explanation": "'Insist' is followed by 'on' plus an -ing form."
+   },
+   {
+    "key": "eng-errors-a2",
+    "difficulty": "ADVANCED",
+    "section": "Error Spotting & Sentence Correction",
+    "text": "Choose the correct sentence.",
+    "code": null,
+    "options": [
+     "No sooner he arrived than it began to rain.",
+     "No sooner had he arrived when it began to rain.",
+     "No sooner did he arrived than it began to rain.",
+     "No sooner had he arrived than it began to rain."
+    ],
+    "correctIndex": 3,
+    "explanation": "After 'no sooner' we use the past perfect with inversion, then 'than'."
+   },
+   {
+    "key": "eng-prep-b1",
+    "difficulty": "BEGINNER",
+    "section": "Prepositions",
+    "text": "He is afraid ___ dogs.",
+    "code": null,
+    "options": [
+     "with",
+     "of",
+     "at",
+     "from"
+    ],
+    "correctIndex": 1,
+    "explanation": "The fixed phrase is 'afraid of'."
+   },
+   {
+    "key": "eng-prep-b2",
+    "difficulty": "BEGINNER",
+    "section": "Prepositions",
+    "text": "She is good ___ singing.",
+    "code": null,
+    "options": [
+     "in",
+     "for",
+     "on",
+     "at"
+    ],
+    "correctIndex": 3,
+    "explanation": "We say 'good at' an activity."
+   },
+   {
+    "key": "eng-prep-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Prepositions",
+    "text": "He is fond ___ music.",
+    "code": null,
+    "options": [
+     "with",
+     "of",
+     "to",
+     "for"
+    ],
+    "correctIndex": 1,
+    "explanation": "The fixed phrase is 'fond of'."
+   },
+   {
+    "key": "eng-prep-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Prepositions",
+    "text": "I am looking forward ___ meeting you.",
+    "code": null,
+    "options": [
+     "at",
+     "to",
+     "for",
+     "on"
+    ],
+    "correctIndex": 1,
+    "explanation": "After 'look forward to' we use the -ing form."
+   },
+   {
+    "key": "eng-prep-a1",
+    "difficulty": "ADVANCED",
+    "section": "Prepositions",
+    "text": "He was accused ___ theft.",
+    "code": null,
+    "options": [
+     "of",
+     "for",
+     "with",
+     "about"
+    ],
+    "correctIndex": 0,
+    "explanation": "We say 'accused of' a crime."
+   },
+   {
+    "key": "eng-prep-a2",
+    "difficulty": "ADVANCED",
+    "section": "Prepositions",
+    "text": "She prefers tea ___ coffee.",
+    "code": null,
+    "options": [
+     "over",
+     "from",
+     "than",
+     "to"
+    ],
+    "correctIndex": 3,
+    "explanation": "We use 'prefer ... to ...', not 'than'."
+   },
+   {
+    "key": "eng-spelling-b1",
+    "difficulty": "BEGINNER",
+    "section": "Spelling & Confusing Words",
+    "text": "Choose the correct spelling.",
+    "code": null,
+    "options": [
+     "Receeve",
+     "Recieve",
+     "Receive",
+     "Receve"
+    ],
+    "correctIndex": 2,
+    "explanation": "Remember: i before e, except after c."
+   },
+   {
+    "key": "eng-spelling-b2",
+    "difficulty": "BEGINNER",
+    "section": "Spelling & Confusing Words",
+    "text": "The dog wagged ___ tail.",
+    "code": null,
+    "options": [
+     "its'",
+     "its",
+     "it",
+     "it's"
+    ],
+    "correctIndex": 1,
+    "explanation": "'Its' shows ownership. 'It's' is short for 'it is'."
+   },
+   {
+    "key": "eng-spelling-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Spelling & Confusing Words",
+    "text": "The medicine had a good ___ on him.",
+    "code": null,
+    "options": [
+     "affected",
+     "affect",
+     "effect",
+     "effected"
+    ],
+    "correctIndex": 2,
+    "explanation": "'Effect' is usually a noun (a result). 'Affect' is usually a verb (to influence)."
+   },
+   {
+    "key": "eng-spelling-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Spelling & Confusing Words",
+    "text": "Choose the correct spelling.",
+    "code": null,
+    "options": [
+     "Necessary",
+     "Neccessary",
+     "Necessery",
+     "Necesary"
+    ],
+    "correctIndex": 0,
+    "explanation": "One c and two s's: necessary."
+   },
+   {
+    "key": "eng-spelling-a1",
+    "difficulty": "ADVANCED",
+    "section": "Spelling & Confusing Words",
+    "text": "The ___ of the college addressed the students.",
+    "code": null,
+    "options": [
+     "principal",
+     "principel",
+     "principle",
+     "princeple"
+    ],
+    "correctIndex": 0,
+    "explanation": "'Principal' is the head of a school. 'Principle' is a rule or belief."
+   },
+   {
+    "key": "eng-spelling-a2",
+    "difficulty": "ADVANCED",
+    "section": "Spelling & Confusing Words",
+    "text": "Choose the correct spelling.",
+    "code": null,
+    "options": [
+     "Concientious",
+     "Conscientious",
+     "Consciencious",
+     "Conscientous"
+    ],
+    "correctIndex": 1,
+    "explanation": "It comes from 'conscience', and ends in -tious."
+   }
+  ]
+ },
+ {
+  "code": "gk",
+  "name": "General Awareness",
+  "track": "SOFT_SKILLS",
+  "examPrep": true,
+  "blurb": "Static general awareness for government exams: polity, history, geography, science, economy and computer basics.",
+  "notes": [
+   "Static GK (polity, history, geography, science) does not change, so learn it once and revise often.",
+   "Current affairs change every month. Follow a good daily news source and revise monthly. This app does not cover current affairs.",
+   "Make short notes of dates, articles and firsts, and revise them in the last week.",
+   "Read the NCERT books for Classes 6 to 12 for the basics of history, geography, polity and science."
+  ],
+  "questions": [
+   {
+    "key": "gk-polity-b1",
+    "difficulty": "BEGINNER",
+    "section": "Indian Polity",
+    "text": "Who is the constitutional head of the Indian state?",
+    "code": null,
+    "options": [
+     "The Chief Justice",
+     "The Speaker of the Lok Sabha",
+     "The Prime Minister",
+     "The President"
+    ],
+    "correctIndex": 3,
+    "explanation": "The President is the head of state. The Prime Minister heads the government."
+   },
+   {
+    "key": "gk-polity-b2",
+    "difficulty": "BEGINNER",
+    "section": "Indian Polity",
+    "text": "On which date did the Constitution of India come into effect?",
+    "code": null,
+    "options": [
+     "15 August 1947",
+     "26 November 1949",
+     "26 January 1950",
+     "2 October 1950"
+    ],
+    "correctIndex": 2,
+    "explanation": "It was adopted on 26 November 1949 and came into force on 26 January 1950, which we celebrate as Republic Day."
+   },
+   {
+    "key": "gk-polity-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Indian Polity",
+    "text": "In which part of the Constitution are the Fundamental Rights given?",
+    "code": null,
+    "options": [
+     "Part I",
+     "Part V",
+     "Part III",
+     "Part IV"
+    ],
+    "correctIndex": 2,
+    "explanation": "Part III contains the Fundamental Rights. Part IV contains the Directive Principles."
+   },
+   {
+    "key": "gk-polity-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Indian Polity",
+    "text": "What is the minimum age to be elected as a member of the Lok Sabha?",
+    "code": null,
+    "options": [
+     "18 years",
+     "30 years",
+     "25 years",
+     "21 years"
+    ],
+    "correctIndex": 2,
+    "explanation": "A Lok Sabha member must be at least 25. A Rajya Sabha member must be at least 30."
+   },
+   {
+    "key": "gk-polity-a1",
+    "difficulty": "ADVANCED",
+    "section": "Indian Polity",
+    "text": "Who presides over a joint sitting of the two Houses of Parliament?",
+    "code": null,
+    "options": [
+     "The Vice-President",
+     "The President",
+     "The Prime Minister",
+     "The Speaker of the Lok Sabha"
+    ],
+    "correctIndex": 3,
+    "explanation": "Article 108 gives this role to the Speaker."
+   },
+   {
+    "key": "gk-polity-a2",
+    "difficulty": "ADVANCED",
+    "section": "Indian Polity",
+    "text": "Which Article allows the President to declare a National Emergency?",
+    "code": null,
+    "options": [
+     "Article 352",
+     "Article 21",
+     "Article 356",
+     "Article 370"
+    ],
+    "correctIndex": 0,
+    "explanation": "Article 352 deals with National Emergency. Article 356 deals with President's rule in a state."
+   },
+   {
+    "key": "gk-history-b1",
+    "difficulty": "BEGINNER",
+    "section": "Indian History",
+    "text": "Who is known as the Father of the Nation in India?",
+    "code": null,
+    "options": [
+     "Sardar Patel",
+     "B. R. Ambedkar",
+     "Mahatma Gandhi",
+     "Jawaharlal Nehru"
+    ],
+    "correctIndex": 2,
+    "explanation": "Mahatma Gandhi led the non-violent freedom movement."
+   },
+   {
+    "key": "gk-history-b2",
+    "difficulty": "BEGINNER",
+    "section": "Indian History",
+    "text": "In which year did India become independent?",
+    "code": null,
+    "options": [
+     "1935",
+     "1942",
+     "1950",
+     "1947"
+    ],
+    "correctIndex": 3,
+    "explanation": "India became independent on 15 August 1947."
+   },
+   {
+    "key": "gk-history-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Indian History",
+    "text": "In which year did the Jallianwala Bagh massacre take place?",
+    "code": null,
+    "options": [
+     "1942",
+     "1930",
+     "1919",
+     "1905"
+    ],
+    "correctIndex": 2,
+    "explanation": "It took place in Amritsar on 13 April 1919."
+   },
+   {
+    "key": "gk-history-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Indian History",
+    "text": "Who founded the Mughal Empire in India?",
+    "code": null,
+    "options": [
+     "Babur",
+     "Shah Jahan",
+     "Humayun",
+     "Akbar"
+    ],
+    "correctIndex": 0,
+    "explanation": "Babur won the first Battle of Panipat in 1526 and founded the empire."
+   },
+   {
+    "key": "gk-history-a1",
+    "difficulty": "ADVANCED",
+    "section": "Indian History",
+    "text": "In which year was the Battle of Plassey fought?",
+    "code": null,
+    "options": [
+     "1857",
+     "1757",
+     "1764",
+     "1526"
+    ],
+    "correctIndex": 1,
+    "explanation": "The British East India Company under Robert Clive defeated the Nawab of Bengal in 1757."
+   },
+   {
+    "key": "gk-history-a2",
+    "difficulty": "ADVANCED",
+    "section": "Indian History",
+    "text": "Who was the first Governor-General of independent India (the Dominion of India)?",
+    "code": null,
+    "options": [
+     "C. Rajagopalachari",
+     "Lord Mountbatten",
+     "Lord Dalhousie",
+     "Lord Curzon"
+    ],
+    "correctIndex": 1,
+    "explanation": "Lord Mountbatten held the post from 1947. C. Rajagopalachari was the first Indian to hold it."
+   },
+   {
+    "key": "gk-geography-b1",
+    "difficulty": "BEGINNER",
+    "section": "Indian Geography",
+    "text": "Which is the largest state of India by area?",
+    "code": null,
+    "options": [
+     "Madhya Pradesh",
+     "Maharashtra",
+     "Rajasthan",
+     "Uttar Pradesh"
+    ],
+    "correctIndex": 2,
+    "explanation": "Rajasthan is the largest Indian state by area."
+   },
+   {
+    "key": "gk-geography-b2",
+    "difficulty": "BEGINNER",
+    "section": "Indian Geography",
+    "text": "Which is the longest river of India?",
+    "code": null,
+    "options": [
+     "Godavari",
+     "Narmada",
+     "Yamuna",
+     "Ganga"
+    ],
+    "correctIndex": 3,
+    "explanation": "The Ganga, about 2,500 km long, is the longest river flowing through India."
+   },
+   {
+    "key": "gk-geography-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Indian Geography",
+    "text": "Which is the highest peak in India?",
+    "code": null,
+    "options": [
+     "Nanda Devi",
+     "Kanchenjunga",
+     "K2",
+     "Mount Everest"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kanchenjunga (8,586 m) is the highest peak entirely within India. Everest is in Nepal and Tibet."
+   },
+   {
+    "key": "gk-geography-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Indian Geography",
+    "text": "Through how many Indian states does the Tropic of Cancer pass?",
+    "code": null,
+    "options": [
+     "6",
+     "10",
+     "8",
+     "5"
+    ],
+    "correctIndex": 2,
+    "explanation": "Gujarat, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, West Bengal, Tripura and Mizoram."
+   },
+   {
+    "key": "gk-geography-a1",
+    "difficulty": "ADVANCED",
+    "section": "Indian Geography",
+    "text": "Which is the largest hot desert in India?",
+    "code": null,
+    "options": [
+     "The Gobi Desert",
+     "The Thar Desert",
+     "The Deccan Plateau",
+     "The Sahara"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Thar Desert lies mainly in Rajasthan."
+   },
+   {
+    "key": "gk-geography-a2",
+    "difficulty": "ADVANCED",
+    "section": "Indian Geography",
+    "text": "Chilika, the largest coastal lagoon in India, is in which state?",
+    "code": null,
+    "options": [
+     "Kerala",
+     "Tamil Nadu",
+     "Andhra Pradesh",
+     "Odisha"
+    ],
+    "correctIndex": 3,
+    "explanation": "Chilika Lake is on the coast of Odisha."
+   },
+   {
+    "key": "gk-science-b1",
+    "difficulty": "BEGINNER",
+    "section": "General Science",
+    "text": "What is the chemical symbol of gold?",
+    "code": null,
+    "options": [
+     "Go",
+     "Gd",
+     "Au",
+     "Ag"
+    ],
+    "correctIndex": 2,
+    "explanation": "Au comes from the Latin word 'aurum'. Ag is silver."
+   },
+   {
+    "key": "gk-science-b2",
+    "difficulty": "BEGINNER",
+    "section": "General Science",
+    "text": "Which gas do plants take in during photosynthesis?",
+    "code": null,
+    "options": [
+     "Oxygen",
+     "Nitrogen",
+     "Hydrogen",
+     "Carbon dioxide"
+    ],
+    "correctIndex": 3,
+    "explanation": "Plants use carbon dioxide, water and sunlight to make food and release oxygen."
+   },
+   {
+    "key": "gk-science-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "General Science",
+    "text": "The lack of which vitamin causes scurvy?",
+    "code": null,
+    "options": [
+     "Vitamin A",
+     "Vitamin K",
+     "Vitamin D",
+     "Vitamin C"
+    ],
+    "correctIndex": 3,
+    "explanation": "Vitamin C is found in citrus fruits and amla."
+   },
+   {
+    "key": "gk-science-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "General Science",
+    "text": "What is the SI unit of force?",
+    "code": null,
+    "options": [
+     "Joule",
+     "Watt",
+     "Pascal",
+     "Newton"
+    ],
+    "correctIndex": 3,
+    "explanation": "One newton is the force that gives a 1 kg mass an acceleration of 1 m/s^2."
+   },
+   {
+    "key": "gk-science-a1",
+    "difficulty": "ADVANCED",
+    "section": "General Science",
+    "text": "Which is the hardest natural substance?",
+    "code": null,
+    "options": [
+     "Graphite",
+     "Diamond",
+     "Quartz",
+     "Iron"
+    ],
+    "correctIndex": 1,
+    "explanation": "Diamond is a form of carbon in which every atom is strongly bonded to four others."
+   },
+   {
+    "key": "gk-science-a2",
+    "difficulty": "ADVANCED",
+    "section": "General Science",
+    "text": "What is the normal human body temperature in degrees Celsius?",
+    "code": null,
+    "options": [
+     "About 25",
+     "About 30",
+     "About 37",
+     "About 42"
+    ],
+    "correctIndex": 2,
+    "explanation": "37 °C is 98.6 °F."
+   },
+   {
+    "key": "gk-economy-b1",
+    "difficulty": "BEGINNER",
+    "section": "Indian Economy Basics",
+    "text": "What is the full form of GDP?",
+    "code": null,
+    "options": [
+     "Gross Domestic Product",
+     "Gross Daily Production",
+     "Global Development Plan",
+     "General Domestic Profit"
+    ],
+    "correctIndex": 0,
+    "explanation": "GDP is the total value of goods and services produced in a country in a period."
+   },
+   {
+    "key": "gk-economy-b2",
+    "difficulty": "BEGINNER",
+    "section": "Indian Economy Basics",
+    "text": "Which body was replaced by NITI Aayog in 2015?",
+    "code": null,
+    "options": [
+     "The Finance Commission",
+     "The Planning Commission",
+     "The Reserve Bank of India",
+     "The Election Commission"
+    ],
+    "correctIndex": 1,
+    "explanation": "NITI Aayog replaced the Planning Commission on 1 January 2015."
+   },
+   {
+    "key": "gk-economy-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Indian Economy Basics",
+    "text": "In which year was the Goods and Services Tax (GST) introduced in India?",
+    "code": null,
+    "options": [
+     "2017",
+     "2014",
+     "2015",
+     "2019"
+    ],
+    "correctIndex": 0,
+    "explanation": "GST came into effect on 1 July 2017."
+   },
+   {
+    "key": "gk-economy-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Indian Economy Basics",
+    "text": "Agriculture belongs to which sector of the economy?",
+    "code": null,
+    "options": [
+     "Quaternary sector",
+     "Tertiary sector",
+     "Secondary sector",
+     "Primary sector"
+    ],
+    "correctIndex": 3,
+    "explanation": "The primary sector uses natural resources: farming, fishing, mining."
+   },
+   {
+    "key": "gk-economy-a1",
+    "difficulty": "ADVANCED",
+    "section": "Indian Economy Basics",
+    "text": "What does 'inflation' mean?",
+    "code": null,
+    "options": [
+     "An increase in bank deposits",
+     "A fall in prices",
+     "A rise in the value of the rupee",
+     "A sustained rise in the general price level"
+    ],
+    "correctIndex": 3,
+    "explanation": "With inflation, the same money buys fewer goods and services."
+   },
+   {
+    "key": "gk-economy-a2",
+    "difficulty": "ADVANCED",
+    "section": "Indian Economy Basics",
+    "text": "What does 'fiscal deficit' measure?",
+    "code": null,
+    "options": [
+     "The profit of public sector companies",
+     "The government's total spending minus its total income, excluding borrowing",
+     "The tax collected in a year",
+     "The difference between exports and imports"
+    ],
+    "correctIndex": 1,
+    "explanation": "It shows how much the government must borrow to meet its spending."
+   },
+   {
+    "key": "gk-computer-b1",
+    "difficulty": "BEGINNER",
+    "section": "Computer Awareness",
+    "text": "What is the full form of CPU?",
+    "code": null,
+    "options": [
+     "Central Program Unit",
+     "Central Processing Unit",
+     "Control Processing Utility",
+     "Computer Personal Unit"
+    ],
+    "correctIndex": 1,
+    "explanation": "The CPU is the brain of the computer."
+   },
+   {
+    "key": "gk-computer-b2",
+    "difficulty": "BEGINNER",
+    "section": "Computer Awareness",
+    "text": "Which of these is an input device?",
+    "code": null,
+    "options": [
+     "Speaker",
+     "Printer",
+     "Keyboard",
+     "Monitor"
+    ],
+    "correctIndex": 2,
+    "explanation": "Input devices send data into the computer. Monitors, printers and speakers are output devices."
+   },
+   {
+    "key": "gk-computer-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Computer Awareness",
+    "text": "How many bits make 1 byte?",
+    "code": null,
+    "options": [
+     "4",
+     "16",
+     "8",
+     "10"
+    ],
+    "correctIndex": 2,
+    "explanation": "1 byte = 8 bits."
+   },
+   {
+    "key": "gk-computer-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Computer Awareness",
+    "text": "Which keyboard shortcut copies the selected text in most programs?",
+    "code": null,
+    "options": [
+     "Ctrl + V",
+     "Ctrl + C",
+     "Ctrl + X",
+     "Ctrl + Z"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ctrl + V pastes, Ctrl + X cuts and Ctrl + Z undoes."
+   },
+   {
+    "key": "gk-computer-a1",
+    "difficulty": "ADVANCED",
+    "section": "Computer Awareness",
+    "text": "Which of these is an operating system?",
+    "code": null,
+    "options": [
+     "Google Chrome",
+     "Python",
+     "MySQL",
+     "Linux"
+    ],
+    "correctIndex": 3,
+    "explanation": "MySQL is a database, Chrome is a browser and Python is a programming language."
+   },
+   {
+    "key": "gk-computer-a2",
+    "difficulty": "ADVANCED",
+    "section": "Computer Awareness",
+    "text": "What is the full form of URL?",
+    "code": null,
+    "options": [
+     "Universal Reference Link",
+     "Uniform Resource Locator",
+     "Unified Route Locator",
+     "Uniform Remote Location"
+    ],
+    "correctIndex": 1,
+    "explanation": "A URL is the address of a page or file on the internet."
+   }
+  ]
+ },
+ {
+  "code": "bankaw",
+  "name": "Banking & Financial Awareness",
+  "track": "SOFT_SKILLS",
+  "examPrep": true,
+  "blurb": "Banking basics, digital payments, monetary policy terms, loans, insurance and markets, and financial inclusion for bank exams.",
+  "notes": [
+   "Know the role of the RBI, SEBI, IRDAI and NABARD, and which one regulates what.",
+   "Learn the policy terms in pairs: repo and reverse repo, CRR and SLR.",
+   "Rates and schemes change. Check the latest figures on the RBI website before the exam.",
+   "Practise the full forms (UPI, NEFT, RTGS, IMPS, KYC, EMI, NPA) as they are asked directly."
+  ],
+  "questions": [
+   {
+    "key": "bankaw-basics-b1",
+    "difficulty": "BEGINNER",
+    "section": "Banking Basics",
+    "text": "Which is the central bank of India?",
+    "code": null,
+    "options": [
+     "The Reserve Bank of India (RBI)",
+     "NABARD",
+     "The State Bank of India",
+     "SEBI"
+    ],
+    "correctIndex": 0,
+    "explanation": "The RBI regulates banks, issues currency and manages monetary policy."
+   },
+   {
+    "key": "bankaw-basics-b2",
+    "difficulty": "BEGINNER",
+    "section": "Banking Basics",
+    "text": "A savings account is mainly meant for...",
+    "code": null,
+    "options": [
+     "Borrowing large loans",
+     "Trading shares",
+     "Companies to run daily business",
+     "Individuals to save money and earn interest"
+    ],
+    "correctIndex": 3,
+    "explanation": "Savings accounts allow deposits and withdrawals and pay interest on the balance."
+   },
+   {
+    "key": "bankaw-basics-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Banking Basics",
+    "text": "Where is the headquarters of the Reserve Bank of India?",
+    "code": null,
+    "options": [
+     "Mumbai",
+     "Kolkata",
+     "Chennai",
+     "New Delhi"
+    ],
+    "correctIndex": 0,
+    "explanation": "The RBI's central office is in Mumbai."
+   },
+   {
+    "key": "bankaw-basics-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Banking Basics",
+    "text": "Which authority issues Indian banknotes of ₹2 and above?",
+    "code": null,
+    "options": [
+     "The Reserve Bank of India",
+     "The Ministry of Finance",
+     "SEBI",
+     "The State Bank of India"
+    ],
+    "correctIndex": 0,
+    "explanation": "Coins and the ₹1 note are issued by the Government of India. Other notes are issued by the RBI."
+   },
+   {
+    "key": "bankaw-basics-a1",
+    "difficulty": "ADVANCED",
+    "section": "Banking Basics",
+    "text": "Commercial banks in India are regulated under which law?",
+    "code": null,
+    "options": [
+     "The Banking Regulation Act, 1949",
+     "The Companies Act, 1956",
+     "The Income Tax Act, 1961",
+     "The Consumer Protection Act"
+    ],
+    "correctIndex": 0,
+    "explanation": "The Banking Regulation Act gives the RBI the power to license and supervise banks."
+   },
+   {
+    "key": "bankaw-basics-a2",
+    "difficulty": "ADVANCED",
+    "section": "Banking Basics",
+    "text": "Which institution acts as the banker to the Government of India?",
+    "code": null,
+    "options": [
+     "The Finance Ministry",
+     "NABARD",
+     "The Reserve Bank of India",
+     "The State Bank of India only"
+    ],
+    "correctIndex": 2,
+    "explanation": "The RBI keeps the government's accounts and manages its public debt."
+   },
+   {
+    "key": "bankaw-payments-b1",
+    "difficulty": "BEGINNER",
+    "section": "Payments & Digital Banking",
+    "text": "What is the full form of UPI?",
+    "code": null,
+    "options": [
+     "Universal Payment Institution",
+     "United Pay Index",
+     "Unique Personal Identifier",
+     "Unified Payments Interface"
+    ],
+    "correctIndex": 3,
+    "explanation": "UPI lets you send money instantly from your bank account using a mobile app."
+   },
+   {
+    "key": "bankaw-payments-b2",
+    "difficulty": "BEGINNER",
+    "section": "Payments & Digital Banking",
+    "text": "What is the full form of ATM?",
+    "code": null,
+    "options": [
+     "Authorised Transaction Machine",
+     "Automated Teller Machine",
+     "Account Transfer Module",
+     "Automatic Transfer Method"
+    ],
+    "correctIndex": 1,
+    "explanation": "An ATM lets customers withdraw cash and do simple banking without a cashier."
+   },
+   {
+    "key": "bankaw-payments-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Payments & Digital Banking",
+    "text": "Which system is used to settle high-value payments individually in real time?",
+    "code": null,
+    "options": [
+     "Cheque clearing",
+     "RTGS",
+     "NEFT",
+     "ECS"
+    ],
+    "correctIndex": 1,
+    "explanation": "RTGS stands for Real Time Gross Settlement. Each transfer is settled one by one, immediately."
+   },
+   {
+    "key": "bankaw-payments-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Payments & Digital Banking",
+    "text": "NEFT settles payments...",
+    "code": null,
+    "options": [
+     "In batches",
+     "Only on bank holidays",
+     "Only in cash",
+     "Only for amounts above a very large limit"
+    ],
+    "correctIndex": 0,
+    "explanation": "NEFT is National Electronic Funds Transfer. It settles in batches, unlike the one-by-one settlement of RTGS."
+   },
+   {
+    "key": "bankaw-payments-a1",
+    "difficulty": "ADVANCED",
+    "section": "Payments & Digital Banking",
+    "text": "What is the full form of IMPS?",
+    "code": null,
+    "options": [
+     "Immediate Payment Service",
+     "Instant Money Payment System",
+     "Interbank Mobile Payment Standard",
+     "Internet Money Processing Scheme"
+    ],
+    "correctIndex": 0,
+    "explanation": "IMPS gives instant interbank transfers through mobile, internet and ATM."
+   },
+   {
+    "key": "bankaw-payments-a2",
+    "difficulty": "ADVANCED",
+    "section": "Payments & Digital Banking",
+    "text": "What is 'phishing'?",
+    "code": null,
+    "options": [
+     "A fraud that tricks people into revealing their banking details",
+     "A type of loan",
+     "A bank's savings scheme",
+     "A way to save tax"
+    ],
+    "correctIndex": 0,
+    "explanation": "Never share your OTP, PIN or password. A bank never asks for them."
+   },
+   {
+    "key": "bankaw-policy-b1",
+    "difficulty": "BEGINNER",
+    "section": "Monetary Policy Terms",
+    "text": "What is the repo rate?",
+    "code": null,
+    "options": [
+     "The rate at which the RBI lends short-term money to commercial banks",
+     "The tax rate on bank deposits",
+     "The rate at which banks borrow from each other",
+     "The rate banks charge for home loans"
+    ],
+    "correctIndex": 0,
+    "explanation": "Repo means 'repurchase'. Banks sell securities to the RBI and agree to buy them back."
+   },
+   {
+    "key": "bankaw-policy-b2",
+    "difficulty": "BEGINNER",
+    "section": "Monetary Policy Terms",
+    "text": "What does inflation mean?",
+    "code": null,
+    "options": [
+     "A rise in the general level of prices",
+     "An increase in tax",
+     "A fall in prices",
+     "A rise in bank deposits"
+    ],
+    "correctIndex": 0,
+    "explanation": "As prices rise, each rupee buys less."
+   },
+   {
+    "key": "bankaw-policy-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Monetary Policy Terms",
+    "text": "What is the Cash Reserve Ratio (CRR)?",
+    "code": null,
+    "options": [
+     "The share of a bank's deposits that it must keep with the RBI as cash",
+     "The share of loans that must be repaid",
+     "The rate charged on cash loans",
+     "The ratio of cash to gold in a bank"
+    ],
+    "correctIndex": 0,
+    "explanation": "CRR money earns no interest and cannot be lent out."
+   },
+   {
+    "key": "bankaw-policy-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Monetary Policy Terms",
+    "text": "What is the Statutory Liquidity Ratio (SLR)?",
+    "code": null,
+    "options": [
+     "The ratio of profit to deposits",
+     "The interest paid on savings",
+     "The rate at which the RBI lends",
+     "The share of deposits that banks must hold in liquid assets such as cash, gold and government securities"
+    ],
+    "correctIndex": 3,
+    "explanation": "Unlike CRR, SLR is kept with the bank itself, in approved liquid assets."
+   },
+   {
+    "key": "bankaw-policy-a1",
+    "difficulty": "ADVANCED",
+    "section": "Monetary Policy Terms",
+    "text": "What is the reverse repo rate?",
+    "code": null,
+    "options": [
+     "The rate on gold loans",
+     "The rate at which banks lend to the public",
+     "The rate on fixed deposits",
+     "The rate at which the RBI borrows money from banks"
+    ],
+    "correctIndex": 3,
+    "explanation": "It is the opposite of the repo rate: here the RBI takes money from the banking system."
+   },
+   {
+    "key": "bankaw-policy-a2",
+    "difficulty": "ADVANCED",
+    "section": "Monetary Policy Terms",
+    "text": "Which committee decides the repo rate in India?",
+    "code": null,
+    "options": [
+     "The Planning Commission",
+     "The Competition Commission",
+     "The Monetary Policy Committee (MPC)",
+     "The Finance Commission"
+    ],
+    "correctIndex": 2,
+    "explanation": "The six-member MPC meets regularly to set the policy rate."
+   },
+   {
+    "key": "bankaw-loans-b1",
+    "difficulty": "BEGINNER",
+    "section": "Loans & Credit",
+    "text": "What is the full form of EMI?",
+    "code": null,
+    "options": [
+     "Equated Monthly Instalment",
+     "Extra Money Instalment",
+     "Equal Money Index",
+     "Easy Monthly Interest"
+    ],
+    "correctIndex": 0,
+    "explanation": "An EMI is a fixed monthly payment that covers both interest and part of the principal."
+   },
+   {
+    "key": "bankaw-loans-b2",
+    "difficulty": "BEGINNER",
+    "section": "Loans & Credit",
+    "text": "A loan taken to buy a house is called a...",
+    "code": null,
+    "options": [
+     "Overdraft",
+     "Crop loan",
+     "Home loan (housing loan)",
+     "Gold loan"
+    ],
+    "correctIndex": 2,
+    "explanation": "The house usually serves as security for the loan."
+   },
+   {
+    "key": "bankaw-loans-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Loans & Credit",
+    "text": "When does a loan become a Non-Performing Asset (NPA)?",
+    "code": null,
+    "options": [
+     "When the borrower pays early",
+     "When the interest rate is high",
+     "When the bank closes",
+     "When interest or principal stays unpaid for more than 90 days"
+    ],
+    "correctIndex": 3,
+    "explanation": "The 90-day rule is the standard test for classifying a loan as an NPA."
+   },
+   {
+    "key": "bankaw-loans-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Loans & Credit",
+    "text": "What does a credit score such as the CIBIL score show?",
+    "code": null,
+    "options": [
+     "How much money a person has in the bank",
+     "How reliably a person has repaid loans in the past",
+     "A person's tax slab",
+     "A person's age"
+    ],
+    "correctIndex": 1,
+    "explanation": "A higher score makes it easier to get a loan at a better rate."
+   },
+   {
+    "key": "bankaw-loans-a1",
+    "difficulty": "ADVANCED",
+    "section": "Loans & Credit",
+    "text": "What is collateral?",
+    "code": null,
+    "options": [
+     "A tax on loans",
+     "A kind of interest rate",
+     "An asset pledged as security for a loan",
+     "A bank's profit"
+    ],
+    "correctIndex": 2,
+    "explanation": "If the borrower fails to repay, the lender can sell the collateral."
+   },
+   {
+    "key": "bankaw-loans-a2",
+    "difficulty": "ADVANCED",
+    "section": "Loans & Credit",
+    "text": "Which of these is part of priority sector lending in India?",
+    "code": null,
+    "options": [
+     "Foreign holidays",
+     "Share trading",
+     "Agriculture",
+     "Luxury cars"
+    ],
+    "correctIndex": 2,
+    "explanation": "Priority sectors include agriculture, MSMEs, education, housing and weaker sections."
+   },
+   {
+    "key": "bankaw-insure-b1",
+    "difficulty": "BEGINNER",
+    "section": "Insurance & Financial Markets",
+    "text": "Which body regulates the insurance sector in India?",
+    "code": null,
+    "options": [
+     "RBI",
+     "SEBI",
+     "IRDAI",
+     "NABARD"
+    ],
+    "correctIndex": 2,
+    "explanation": "IRDAI is the Insurance Regulatory and Development Authority of India."
+   },
+   {
+    "key": "bankaw-insure-b2",
+    "difficulty": "BEGINNER",
+    "section": "Insurance & Financial Markets",
+    "text": "Which body regulates the securities (stock) market in India?",
+    "code": null,
+    "options": [
+     "IRDAI",
+     "RBI",
+     "SEBI",
+     "NITI Aayog"
+    ],
+    "correctIndex": 2,
+    "explanation": "SEBI is the Securities and Exchange Board of India."
+   },
+   {
+    "key": "bankaw-insure-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Insurance & Financial Markets",
+    "text": "The Sensex is the stock market index of which exchange?",
+    "code": null,
+    "options": [
+     "The Bombay Stock Exchange (BSE)",
+     "The MCX",
+     "The National Stock Exchange (NSE)",
+     "The London Stock Exchange"
+    ],
+    "correctIndex": 0,
+    "explanation": "The Sensex tracks 30 large companies listed on the BSE."
+   },
+   {
+    "key": "bankaw-insure-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Insurance & Financial Markets",
+    "text": "The Nifty 50 is the stock market index of which exchange?",
+    "code": null,
+    "options": [
+     "The Metropolitan Stock Exchange",
+     "The NASDAQ",
+     "The National Stock Exchange (NSE)",
+     "The Bombay Stock Exchange (BSE)"
+    ],
+    "correctIndex": 2,
+    "explanation": "The Nifty 50 tracks 50 large companies listed on the NSE."
+   },
+   {
+    "key": "bankaw-insure-a1",
+    "difficulty": "ADVANCED",
+    "section": "Insurance & Financial Markets",
+    "text": "What is a mutual fund?",
+    "code": null,
+    "options": [
+     "A government tax",
+     "A loan from a bank",
+     "A type of savings account with a fixed rate",
+     "A pool of money from many investors, invested in securities by a professional manager"
+    ],
+    "correctIndex": 3,
+    "explanation": "Investors hold units of the fund and share its gains and losses."
+   },
+   {
+    "key": "bankaw-insure-a2",
+    "difficulty": "ADVANCED",
+    "section": "Insurance & Financial Markets",
+    "text": "Which of these is a money market instrument?",
+    "code": null,
+    "options": [
+     "Treasury bill",
+     "Gold coin",
+     "Real estate",
+     "Equity share"
+    ],
+    "correctIndex": 0,
+    "explanation": "Treasury bills are short-term government securities. The money market deals in short-term funds."
+   },
+   {
+    "key": "bankaw-inclusion-b1",
+    "difficulty": "BEGINNER",
+    "section": "Financial Inclusion & Basics",
+    "text": "What is the aim of the Pradhan Mantri Jan Dhan Yojana (PMJDY)?",
+    "code": null,
+    "options": [
+     "To give every household access to a basic bank account",
+     "To give free houses",
+     "To cut income tax",
+     "To sell insurance only"
+    ],
+    "correctIndex": 0,
+    "explanation": "Jan Dhan accounts were started in 2014 as basic accounts with no minimum balance."
+   },
+   {
+    "key": "bankaw-inclusion-b2",
+    "difficulty": "BEGINNER",
+    "section": "Financial Inclusion & Basics",
+    "text": "What is Aadhaar?",
+    "code": null,
+    "options": [
+     "A tax slab",
+     "A type of loan",
+     "A 12-digit unique identity number",
+     "A bank account number"
+    ],
+    "correctIndex": 2,
+    "explanation": "Aadhaar is issued by UIDAI and can be used for identity checks, including bank KYC."
+   },
+   {
+    "key": "bankaw-inclusion-i1",
+    "difficulty": "INTERMEDIATE",
+    "section": "Financial Inclusion & Basics",
+    "text": "What does KYC stand for?",
+    "code": null,
+    "options": [
+     "Know Your Customer",
+     "Know Your Credit",
+     "Key Yield Certificate",
+     "Keep Your Cash"
+    ],
+    "correctIndex": 0,
+    "explanation": "Banks verify identity and address before opening an account, to prevent fraud and money laundering."
+   },
+   {
+    "key": "bankaw-inclusion-i2",
+    "difficulty": "INTERMEDIATE",
+    "section": "Financial Inclusion & Basics",
+    "text": "The Atal Pension Yojana is mainly meant for...",
+    "code": null,
+    "options": [
+     "Workers in the unorganised sector",
+     "Large companies",
+     "Government employees",
+     "Foreign investors"
+    ],
+    "correctIndex": 0,
+    "explanation": "It gives a pension after the age of 60 to people who have no other pension cover."
+   },
+   {
+    "key": "bankaw-inclusion-a1",
+    "difficulty": "ADVANCED",
+    "section": "Financial Inclusion & Basics",
+    "text": "Which institution is the apex bank for agriculture and rural development in India?",
+    "code": null,
+    "options": [
+     "EXIM Bank",
+     "NABARD",
+     "SIDBI",
+     "IDBI"
+    ],
+    "correctIndex": 1,
+    "explanation": "NABARD is the National Bank for Agriculture and Rural Development."
+   },
+   {
+    "key": "bankaw-inclusion-a2",
+    "difficulty": "ADVANCED",
+    "section": "Financial Inclusion & Basics",
+    "text": "What does the RuPay card issued with a Jan Dhan account provide?",
+    "code": null,
+    "options": [
+     "A debit card that comes with accident insurance cover",
+     "A fixed deposit",
+     "A free credit line",
+     "Free air travel"
+    ],
+    "correctIndex": 0,
+    "explanation": "Basic RuPay debit cards were given with Jan Dhan accounts, with accident insurance cover for eligible cards."
+   }
+  ]
  }
 ]

@@ -34,7 +34,8 @@ public class ProgressService {
 
         List<TopicProgress> rows = new ArrayList<>();
         for (Topic t : access.visible(topics.findAllByOrderBySortOrderAsc(), userId)) {
-            rows.add(new TopicProgress(t.getId(), t.getCode(), t.getName(), t.getTrack(), latest.get(t.getId())));
+            rows.add(new TopicProgress(t.getId(), t.getCode(), t.getName(), t.getTrack(), latest.get(t.getId()),
+                    t.isExamPrep()));
         }
 
         int tech = calc.average(percents(rows, Track.TECHNICAL));
@@ -42,7 +43,7 @@ public class ProgressService {
         int readiness = calc.readiness(tech, soft);
 
         // Suggest the weakest topic; untried counts as 0, and ties go to the earlier topic.
-        String next = rows.stream()
+        String next = rows.stream().filter(r -> !r.examPrep())
                 .min(Comparator.comparingInt(r -> r.latestPercent() == null ? 0 : r.latestPercent()))
                 .map(TopicProgress::code).orElse(null);
 
@@ -65,7 +66,7 @@ public class ProgressService {
     private static List<Integer> percents(List<TopicProgress> rows, Track track) {
         List<Integer> list = new ArrayList<>();
         for (TopicProgress r : rows) {
-            if (r.track() == track) {
+            if (r.track() == track && !r.examPrep()) {
                 list.add(r.latestPercent());
             }
         }

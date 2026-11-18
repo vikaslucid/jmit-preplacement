@@ -132,7 +132,8 @@ public class CohortService {
 
     /** The expensive part: every student's scores, the band counts and the topic averages. */
     private Computed compute(List<User> students) {
-        List<Topic> allTopics = topics.findAllByOrderBySortOrderAsc();
+        // Exam-preparation topics are not part of the placement score, so they are left out of every group figure.
+        List<Topic> allTopics = topics.findAllByOrderBySortOrderAsc().stream().filter(t -> !t.isExamPrep()).toList();
         // userId -> (topicId -> latest percent)
         // A small group (a mentor's mentees) reads only its own rows. A big group (the whole department) reads all.
         List<Object[]> latestRows = students.isEmpty() ? List.of()
@@ -155,7 +156,7 @@ public class CohortService {
             int soft = calc.average(percentsFor(allTopics, Track.SOFT_SKILLS, mine, s.departmentId()));
             int readiness = calc.readiness(tech, soft);
             rows.add(new StudentRow(s.getId(), s.getName(), s.getEmail(), s.getBatch(), tech, soft, readiness,
-                    calc.band(readiness), mine.size(),
+                    calc.band(readiness), (int) allTopics.stream().filter(t -> mine.containsKey(t.getId())).count(),
                     s.getMentor() == null ? null : s.getMentor().getId(),
                     s.getMentor() == null ? null : s.getMentor().getName(),
                     s.getLastLoginAt(), s.getLastActiveAt(), ActivityService.minutes(s), s.getLoginCount(),

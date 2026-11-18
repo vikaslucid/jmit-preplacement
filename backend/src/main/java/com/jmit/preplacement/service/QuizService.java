@@ -60,7 +60,7 @@ public class QuizService {
         Map<Long, Integer> latest = TopicScoring.percents(attempts.findLatestScoredForUser(userId));
         return access.visible(topics.findAllByOrderBySortOrderAsc(), userId).stream()
                 .map(t -> new TopicSummary(t.getId(), t.getCode(), t.getName(), t.getTrack(), t.getBlurb(),
-                        counts.getOrDefault(t.getId(), 0), latest.get(t.getId())))
+                        counts.getOrDefault(t.getId(), 0), latest.get(t.getId()), t.isExamPrep()))
                 .toList();
     }
 
@@ -90,7 +90,7 @@ public class QuizService {
                 .map(e -> new SectionInfo(e.getKey(), e.getValue())).toList();
 
         return new TopicDetail(t.getId(), t.getCode(), t.getName(), t.getTrack(), t.getBlurb(), t.noteList(),
-                t.getHandout(), qs.size(), percent, levels, sections);
+                t.getHandout(), qs.size(), percent, levels, sections, t.isExamPrep());
     }
 
     @Transactional(readOnly = true)

@@ -175,7 +175,7 @@ class ApiIntegrationTest {
 
     @Test
     void seedLoadsAllTopicsAndTheQuestionBanks() {
-        assertThat(topics.count()).isEqualTo(12);
+        assertThat(topics.count()).isEqualTo(18);
         assertThat(questions.count()).isGreaterThan(600);
         // every topic must offer all three levels with enough questions for a level test
         for (Topic t : topics.findAll()) {
@@ -411,7 +411,7 @@ class ApiIntegrationTest {
                 .andExpect(jsonPath("$.students[0].topicsTried").value(1))
                 .andExpect(jsonPath("$.students[0].technicalPercent").value(3))
                 .andExpect(jsonPath("$.bandCounts.GETTING_STARTED").value(1))
-                .andExpect(jsonPath("$.weakestTopicsFirst.length()").value(12));
+                .andExpect(jsonPath("$.weakestTopicsFirst.length()").value(13));
 
         // the student is "getting started", so filtering for INTERVIEW_READY must hide them
         mvc.perform(get("/api/hod/cohort").param("batch", batch).param("band", "INTERVIEW_READY")

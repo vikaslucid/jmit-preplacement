@@ -37,7 +37,7 @@ public class DataSeeder implements ApplicationRunner {
     record SeedQuestion(String key, Difficulty difficulty, String section, String text, String code,
                         List<String> options, int correctIndex, String explanation) { }
     record SeedTopic(String code, String name, Track track, String blurb, List<String> notes,
-                     List<SeedQuestion> questions) { }
+                     List<SeedQuestion> questions, Boolean examPrep) { }
 
     private final TopicRepository topics;
     private final QuestionRepository questions;
@@ -104,6 +104,10 @@ public class DataSeeder implements ApplicationRunner {
                 t.setBlurb(st.blurb());
                 t.setNotes(String.join("\n", st.notes()));
                 t.setSortOrder(order);
+                t.setExamPrep(Boolean.TRUE.equals(st.examPrep()));
+                topics.save(t);
+            } else if (Boolean.TRUE.equals(st.examPrep()) && !t.isExamPrep()) {
+                t.setExamPrep(true);
                 topics.save(t);
             }
             if (t.getHandout() == null || t.getHandout().isBlank()) {
