@@ -1,0 +1,8 @@
+**/node_modules
+**/target
+**/dist
+**/data
+backend/src/main/resources/static
+.git
+*.zip
+tools

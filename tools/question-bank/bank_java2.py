@@ -1,0 +1,73 @@
+from qlib import B, I, A, q
+def M(body):
+    return "public class Main {\n    public static void main(String[] args) {\n" + "\n".join("        "+l for l in body.split("\n")) + "\n    }\n}"
+def C(members, main):
+    return "public class Main {\n" + members + "\n    public static void main(String[] args) {\n" + "\n".join("        "+l for l in main.split("\n")) + "\n    }\n}"
+SECTIONS2 = [
+("puzzles", "Operator & Type Puzzles", [
+ q(B,"What is the default value of an int field in a class?","0",["null","1","Garbage"],"Fields get default values; local variables do not."),
+ q(B,"Which operator checks both conditions are true?","&&",["||","!","&"],"&& is logical AND."),
+ q(B,"What does the % operator give?","The remainder",["The percentage","The quotient","The power"],"10 % 3 is 1."),
+ q(I,"What is the output?","1",["0","2","-1"],"The remainder of 10 divided by 3.",M("System.out.println(10 % 3);"),True),
+ q(I,"What is the output?","5.0",["5","2","Error"],"Mixing int and double makes a double.",M("System.out.println(2 + 3.0);"),True),
+ q(I,"What is the output?","true",["false","Error","1"],"&& needs both sides true.",M("System.out.println(5 > 3 && 2 < 4);"),True),
+ q(A,"What is the output?","97",["a","Error","98"],"A char converted to int gives its code.",M("System.out.println((int) 'a');"),True),
+ q(A,"What is the output?","b",["98","Error","a"],"Adding 1 to a char and casting back gives the next letter.",M("System.out.println((char) ('a' + 1));"),True),
+ q(A,"What is the output?","2147483647 -2147483648",["2147483647 2147483648","Error","0 0"],"int overflow wraps around.",M("int m = Integer.MAX_VALUE;\nSystem.out.println(m + \" \" + (m + 1));"),True),
+]),
+("loops", "Loops & Patterns", [
+ q(B,"Which loop runs at least once?","do-while",["while","for","foreach"],"The condition is checked after the body."),
+ q(B,"What does 'break' do in a loop?","Leaves the loop",["Skips one iteration","Restarts the loop","Ends the program"],"continue skips one iteration."),
+ q(B,"What does an enhanced for loop (for (int x : arr)) do?","Visits every element of the array",["Counts from 0 to 10","Runs forever","Sorts the array"],"No index needed."),
+ q(I,"What is the output?","10",["15","5","4"],"Adds 1+2+3+4.",M("int s = 0;\nfor (int i = 1; i < 5; i++) s += i;\nSystem.out.println(s);"),True),
+ q(I,"What is the output?","***",["*","**","****"],"print repeats three times in a loop.",M("for (int i = 0; i < 3; i++) System.out.print(\"*\");"),True),
+ q(I,"What is the output?","5",["4","6","0"],"do-while runs once before testing.",M("int i = 5;\ndo { System.out.print(i); } while (i < 3);"),True),
+ q(A,"What is the output?","4",["5","3","Infinite loop"],"n++ in the test increments even when the test fails.",M("int n = 0;\nwhile (n++ < 3);\nSystem.out.println(n);"),True),
+ q(A,"What is the output?","1 3 5",["1 2 3 4 5","2 4","1 3 5 7"],"i += 2 steps by two.",M("for (int i = 1; i <= 5; i += 2) System.out.print(i + \" \");"),True),
+ q(A,"What is the output?","2",["3","4","Error"],"The loop counts (0,0) and (0,1). At (0,2) the sum is 2, and break outer ends both loops.",M("int c = 0;\nouter:\nfor (int i = 0; i < 3; i++)\n    for (int j = 0; j < 3; j++) {\n        if (i + j == 2) break outer;\n        c++;\n    }\nSystem.out.println(c);"),True),
+]),
+("methods", "Methods & Recursion", [
+ q(B,"What does 'void' mean for a method?","It returns nothing",["It is private","It is static","It returns null"],"No value is returned."),
+ q(B,"What is method overloading?","Same name, different parameters",["Same name, same parameters","Different names","Calling itself"],"The compiler picks the version by the arguments."),
+ q(B,"What is recursion?","A method calling itself",["A loop with break","Two methods with one name","A class extending itself"],"It needs a base case."),
+ q(I,"What is the output?","120",["24","60","Error"],"5! computed recursively.",C("    static int f(int n) { return n <= 1 ? 1 : n * f(n - 1); }","System.out.println(f(5));"),True),
+ q(I,"What is the output?","7",["3","12","Error"],"Java passes arguments by value; the method returns a sum.",C("    static int add(int a, int b) { return a + b; }","System.out.println(add(3, 4));"),True),
+ q(I,"What is the output?","1",["2","0","Error"],"The method changes its copy of the number, not the caller's variable.",C("    static void inc(int x) { x++; }","int a = 1;\ninc(a);\nSystem.out.println(a);"),True),
+ q(A,"What is the output?","[9, 2]",["[1, 2]","Error","[9]"],"Arrays are objects; the method changes the original array.",C("    static void set(int[] a) { a[0] = 9; }","int[] a = {1, 2};\nset(a);\nSystem.out.println(java.util.Arrays.toString(a));"),True),
+ q(A,"What is the output?","int",["double","Error","long"],"Overload resolution picks the exact match for an int argument.",C("    static String t(int x) { return \"int\"; }\n    static String t(double x) { return \"double\"; }","System.out.println(t(5));"),True),
+ q(A,"What happens with infinite recursion?","StackOverflowError",["The loop ends silently","OutOfMemory always","Compile error"],"Each call uses stack space."),
+]),
+("inherit", "Inheritance, Abstract & Interfaces", [
+ q(B,"Which keyword refers to the parent class?","super",["this","parent","base"],"super.method() calls the parent version."),
+ q(B,"Can you create an object of an abstract class directly?","No",["Yes","Only inside main","Only if it has no methods"],"You must create a subclass object."),
+ q(B,"What does 'implements' mean?","A class provides the methods of an interface",["A class extends another","A class is final","A class is static"],"A class can implement many interfaces."),
+ q(I,"What is the output?","Woof",["Animal","Error","null"],"The Dog implementation is used.","public class Main {\n    interface Animal { String sound(); }\n    static class Dog implements Animal { public String sound() { return \"Woof\"; } }\n    public static void main(String[] args) {\n        Animal a = new Dog();\n        System.out.println(a.sound());\n    }\n}",True),
+ q(I,"What is the output?","Hello Asha",["Hello","Asha","Error"],"The parent method uses a value from the child's constructor.","public class Main {\n    static class P { String name; P(String n) { name = n; } String hi() { return \"Hello \" + name; } }\n    static class C extends P { C() { super(\"Asha\"); } }\n    public static void main(String[] args) {\n        System.out.println(new C().hi());\n    }\n}",True),
+ q(I,"What is method overriding?","A subclass gives its own version of a parent method",["Two methods with different parameters","A method calling itself","A static method"],"Same name and parameters, new body."),
+ q(A,"What is the output?","Child",["Parent","Error","null"],"Which version runs depends on the object type at run time.","public class Main {\n    static class P { String who() { return \"Parent\"; } }\n    static class C extends P { String who() { return \"Child\"; } }\n    public static void main(String[] args) {\n        P p = new C();\n        System.out.println(p.who());\n    }\n}",True),
+ q(A,"What is the output?","Parent",["Child","Error","null"],"Fields are not overridden. The reference type decides which field is used.","public class Main {\n    static class P { String x = \"Parent\"; }\n    static class C extends P { String x = \"Child\"; }\n    public static void main(String[] args) {\n        P p = new C();\n        System.out.println(p.x);\n    }\n}",True),
+ q(A,"Why can't a Java class extend two classes?","To avoid ambiguity (the diamond problem)",["It is too slow","The JVM cannot count","Only interfaces are allowed anywhere"],"Interfaces give multiple inheritance of type."),
+]),
+("collections", "Collections Deep Dive", [
+ q(B,"Which collection does not allow duplicates?","Set",["List","ArrayList","Queue"],"A Set keeps unique values."),
+ q(B,"Which method adds an element to an ArrayList?","add()",["push()","insert()","append()"],"list.add(5)"),
+ q(B,"Which collection follows first-in, first-out?","Queue",["Stack","Set","Map"],"A queue serves the oldest item first."),
+ q(I,"What is the output?","[10, 20, 30]",["[30, 20, 10]","10 20 30","Error"],"An ArrayList keeps insertion order.",M("List<Integer> l = new ArrayList<>();\nl.add(10); l.add(20); l.add(30);\nSystem.out.println(l);"),True),
+ q(I,"What is the output?","2",["3","1","Error"],"The map overwrites the value for a repeated key, so it has two entries.",M("Map<String, Integer> m = new HashMap<>();\nm.put(\"a\", 1); m.put(\"b\", 2); m.put(\"a\", 3);\nSystem.out.println(m.size());"),True),
+ q(I,"What is the output?","3",["2","1","null"],"get returns the newest value for the key.",M("Map<String, Integer> m = new HashMap<>();\nm.put(\"a\", 1); m.put(\"a\", 3);\nSystem.out.println(m.get(\"a\"));"),True),
+ q(A,"What is the output?","[1, 2, 3]",["[3, 2, 1]","Error","[1, 3]"],"Collections.sort sorts the list.",M("List<Integer> l = new ArrayList<>(List.of(3, 1, 2));\nCollections.sort(l);\nSystem.out.println(l);"),True),
+ q(A,"What is the output?","B",["A","C","Error"],"A stack removes the most recently added item first.",M("Deque<String> s = new ArrayDeque<>();\ns.push(\"A\"); s.push(\"B\");\nSystem.out.println(s.pop());"),True),
+ q(A,"What happens if you remove from a list while looping with for-each?","ConcurrentModificationException",["It works normally","The list is cleared","Compile error"],"Use an Iterator's remove or removeIf."),
+]),
+("misc", "Static, Final, Wrappers & Generics", [
+ q(B,"What does the keyword final do to a variable?","The value cannot be changed after assignment",["It makes the variable private","It deletes the variable","It makes it static"],"A constant."),
+ q(B,"What does static mean for a method?","It belongs to the class, not to an object",["It cannot be called","It is private","It is final"],"Call it with ClassName.method()."),
+ q(B,"What is Integer in Java?","A wrapper class for int",["A primitive","An interface","A keyword"],"Wrappers let primitives live in collections."),
+ q(I,"What is the output?","12",["3","Error","1 2"],"Parsing the text gives an int.",M("int n = Integer.parseInt(\"12\");\nSystem.out.println(n);"),True),
+ q(I,"What is the output?","15",["510","Error","5"],"Integer.parseInt converts the text, then adds.",M("System.out.println(Integer.parseInt(\"10\") + 5);"),True),
+ q(I,"What is autoboxing?","Automatic conversion between int and Integer",["Packing files","Boxing values in arrays","Converting to String"],"Integer x = 5; works through autoboxing."),
+ q(A,"What is the output?","true false",["true true","false false","Error"],"Small Integer values are cached, but larger ones are separate objects.",M("Integer a = 100, b = 100, c = 1000, d = 1000;\nSystem.out.println((a == b) + \" \" + (c == d));"),True),
+ q(A,"What does generics (List<String>) provide?","Type safety checked at compile time",["Faster hardware","Automatic sorting","Memory deletion"],"Wrong types are caught before running."),
+ q(A,"What is the output?","1",["2","0","Error"],"static variables are shared by all objects and start at 0; one object was created.","public class Main {\n    static class C { static int n = 0; C() { n++; } }\n    public static void main(String[] args) {\n        new C();\n        System.out.println(C.n);\n    }\n}",True),
+]),
+]

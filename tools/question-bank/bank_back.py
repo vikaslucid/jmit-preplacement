@@ -1,0 +1,61 @@
+from qlib import B, I, A, q
+SECTIONS = [
+("http", "HTTP & REST", [
+ q(B,"Which HTTP method is normally used to read data?","GET",["POST","PUT","DELETE"],"GET should not change data on the server."),
+ q(B,"Which status code means 'Not Found'?","404",["200","500","401"],"200 OK, 401 not logged in, 500 server error."),
+ q(B,"What does API stand for?","Application Programming Interface",["Applied Program Integration","Automatic Page Index","Application Process Internet"],"An API is a defined way for programs to talk to each other."),
+ q(I,"Which status code means a resource was created?","201",["200","204","302"],"POST that creates a record usually returns 201."),
+ q(I,"What does 'stateless' mean for a REST API?","Each request carries everything the server needs; the server keeps no session between requests",["The API has no database","The API never returns data","The API stores a cookie on every request"],"Stateless servers are easier to scale."),
+ q(I,"Which method replaces or updates an existing resource?","PUT",["GET","HEAD","OPTIONS"],"PATCH changes part of it; PUT replaces the whole thing."),
+ q(A,"What is idempotency?","Repeating a request gives the same final result as sending it once",["The request is encrypted","The request is faster","The request is cached"],"GET, PUT and DELETE are idempotent; POST usually is not."),
+ q(A,"Which status code means the user is logged in but not allowed?","403",["401","404","400"],"401 means not authenticated; 403 means not authorised."),
+ q(A,"What does CORS control?","Which websites' scripts the browser lets call an API on another origin",["Database access","File compression","Password length"],"It is enforced by browsers, not by Postman."),
+]),
+("spring", "Spring Boot Basics", [
+ q(B,"What is Spring Boot?","A framework that makes it fast to build Spring applications",["A database","A front-end library","An operating system"],"It gives sensible defaults and an embedded server."),
+ q(B,"Which annotation marks a class as a REST controller?","@RestController",["@Service","@Entity","@Repository"],"It combines @Controller and @ResponseBody."),
+ q(B,"Which file usually holds configuration like the server port?","application.properties",["pom.xml","index.html","main.java"],"application.yml also works."),
+ q(I,"What is dependency injection?","The framework supplies the objects a class needs, instead of the class creating them",["Copying a library into the project","A database trick","Compiling code twice"],"It keeps classes loosely coupled and easy to test."),
+ q(I,"Which annotation maps a GET request to a method?","@GetMapping",["@PostMapping","@RequestBody","@PathVariable"],"@GetMapping(\"/students\")."),
+ q(I,"What does @Autowired (or constructor injection) do?","Asks Spring to provide a matching bean",["Creates a database table","Starts a thread","Encrypts a field"],"Constructor injection is the preferred style."),
+ q(A,"What is the role of the @Service layer?","Holds business rules between the controller and the repository",["Draws the web page","Stores the database","Handles HTTP headers only"],"Controller -> Service -> Repository."),
+ q(A,"What does @Valid on a request body do?","Triggers validation rules like @NotBlank and @Size",["Encrypts the body","Makes the request faster","Logs the body"],"Invalid input gets a 400 response."),
+ q(A,"Why is a layered design (controller, service, repository) useful?","Each layer has one job, so code is easier to test and change",["It makes the jar smaller","It removes the need for a database","It speeds up the network"],"Separation of concerns."),
+]),
+("jpa", "Databases & JPA", [
+ q(B,"What does ORM stand for?","Object-Relational Mapping",["Online Resource Manager","Object Request Model","Open Relational Module"],"It maps Java objects to database tables."),
+ q(B,"Which annotation marks a class as a database table?","@Entity",["@Table only","@Component","@Bean"],"@Entity tells JPA to map the class."),
+ q(B,"Which annotation marks the primary key field?","@Id",["@Key","@Primary","@PK"],"@Id with @GeneratedValue for auto numbers."),
+ q(I,"What does a Spring Data repository interface give you?","Ready-made methods like save, findById and findAll",["A web page","An encrypted database","A load balancer"],"You extend JpaRepository and write almost no SQL."),
+ q(I,"What does @ManyToOne describe?","Many rows of this entity point to one row of another",["A copy of a table","One row pointing to many","A delete rule"],"For example, many attempts belong to one student."),
+ q(I,"What is a database index for?","Making searches on a column faster",["Making the table smaller always","Encrypting data","Deleting old rows"],"It costs extra space and slows writes a little."),
+ q(A,"What is the N+1 query problem?","One query loads a list and then one more query runs per item",["A query that returns N+1 columns","A table with N+1 keys","Running the same query twice by mistake"],"It is fixed with joins or fetch graphs."),
+ q(A,"What does @Transactional do?","Runs the method's database work as one unit that commits or rolls back together",["Makes the method asynchronous","Caches the result","Encrypts the connection"],"If an exception occurs, the changes are undone."),
+ q(A,"Why use H2 in development but MySQL in production?","H2 is quick and needs no setup; MySQL is a robust shared server",["MySQL cannot be used for development","H2 is always faster in production","They use different languages"],"Tests against the real database type are still recommended."),
+]),
+("security", "Authentication & Security", [
+ q(B,"What is the difference between authentication and authorisation?","Authentication proves who you are; authorisation decides what you may do",["They mean the same","Authorisation comes first and never needs a login","Authentication is only for admins"],"Login is authentication; roles are authorisation."),
+ q(B,"How should passwords be stored?","As salted hashes, using an algorithm like BCrypt",["As plain text","Encrypted with a key kept in the same database","As Base64 text"],"Hashes cannot be reversed."),
+ q(B,"What does HTTPS add to HTTP?","Encryption of the traffic",["Faster loading","A bigger page size","Automatic login"],"It stops others reading passwords on the network."),
+ q(I,"What is a JWT?","A signed token that carries claims like the user id",["A database table","A type of password hash","An HTML tag"],"The server verifies the signature on each request."),
+ q(I,"What is SQL injection?","Putting SQL code into an input so the database runs it",["Adding a SQL file to a project","A slow query","A database backup method"],"Prevent it with prepared statements or JPA parameters."),
+ q(I,"Where should the correct answers of a quiz be checked?","On the server",["In the browser's JavaScript","In a cookie","In the URL"],"Anything sent to the browser can be read by the user."),
+ q(A,"Why must a server never trust data sent from the browser?","Users can change requests with simple tools",["Browsers always lose data","JSON is unsafe","HTTP is too slow"],"Always validate and authorise on the server."),
+ q(A,"What does a role check like hasRole('FACULTY') protect against?","A student calling faculty-only endpoints",["Slow queries","Broken HTML","Large file uploads"],"Hiding a button is not security; the endpoint itself must be protected."),
+ q(A,"Why is storing a secret key in the source code on GitHub a risk?","Anyone who can see the repository can forge tokens",["GitHub deletes it","It slows the build","It changes the key"],"Use environment variables instead."),
+]),
+("deploy", "Design, Testing & Deployment", [
+ q(B,"What does a unit test check?","One small piece of code in isolation",["The whole network","The user's browser","The database server hardware"],"Fast and run often."),
+ q(B,"What is Git used for?","Tracking changes in code and working in teams",["Compiling Java","Hosting databases","Designing pages"],"GitHub hosts Git repositories online."),
+ q(B,"What is a jar file?","A packaged Java application or library",["A database backup","A CSS bundle","A Docker image"],"Spring Boot builds one runnable jar."),
+ q(I,"What is an environment variable useful for?","Keeping secrets and settings outside the code",["Speeding up loops","Drawing screens","Naming classes"],"Different values for development and production."),
+ q(I,"What does Docker provide?","A container that runs the app the same way on any machine",["A faster CPU","A new programming language","A free domain name"],"It packages the app and its runtime."),
+ q(I,"What is continuous integration (CI)?","Automatically building and testing every change that is pushed",["Deploying once a year","Writing documentation","Cleaning the database"],"It catches broken changes early."),
+ q(A,"Why return errors as clear JSON with a status code?","Clients can react properly and users see helpful messages",["It makes the server faster","It hides the problem from developers","It removes the need for logging"],"Consistent error format is part of a good API."),
+ q(A,"What is a good reason to add rate limiting to a login endpoint?","To slow down password-guessing attacks",["To make the page prettier","To reduce disk space","To allow more users"],"Without it, a script can try many passwords."),
+ q(A,"Why keep database credentials out of the Git repository?","Anyone with repository access could use them",["Git cannot store text","They change every day","They make the build slower"],"Use environment variables or a secrets manager."),
+]),
+]
+
+from bank_back2 import SECTIONS2
+SECTIONS = SECTIONS + SECTIONS2

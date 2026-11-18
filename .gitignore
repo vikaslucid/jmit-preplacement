@@ -1,0 +1,13 @@
+node_modules/
+dist/
+target/
+data/
+.env
+.env.local
+# the React build is copied here only when building the jar
+backend/src/main/resources/static/
+
+*.key
+*.pem
+*.zip
+backups/

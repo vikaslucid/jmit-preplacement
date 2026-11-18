@@ -1,0 +1,98 @@
+from qlib import B, I, A, q
+SC = {}
+SC["comm"] = [
+("gd", "Group Discussion", [
+ q(B,"What is the purpose of a group discussion in placements?","To see how you think, speak and work with others",["To test typing speed","To count how many words you say","To find the loudest person"],"Content, communication and teamwork are assessed."),
+ q(B,"Which behaviour helps in a group discussion?","Listening and building on others' points",["Interrupting often","Staying silent","Shouting"],"Respectful participation scores well."),
+ q(B,"How should you start speaking in a group discussion?","Wait for a pause and begin politely",["Talk over others","Raise your voice","Wait for the examiner to call you"],"Be assertive, not aggressive."),
+ q(I,"The topic is one you know little about. What is the best approach?","Share a general, honest point and ask a question",["Stay silent all the time","Make up false facts","Leave the discussion"],"Structured thinking matters more than facts."),
+ q(I,"What is a good way to disagree in a discussion?","'I see it differently, because...'",["'You are wrong.'","'That is stupid.'","Ignore the point"],"Disagree with the idea, not the person."),
+ q(I,"Someone dominates the discussion. What do you do?","Politely step in and bring in quieter members",["Shout over them","Leave","Complain to the examiner"],"Show leadership calmly."),
+ q(A,"Why is summarising near the end valued?","It shows structure and listening skills",["It ends the discussion","It wastes time","It repeats the examiner"],"Only if time allows and it is accurate."),
+ q(A,"The group is going off topic. What should you do?","Politely bring the group back to the topic",["Follow it","Stay silent","Change the topic yourself completely"],"Keep the discussion focused."),
+ q(A,"How many points should you try to make in a typical GD?","A few strong, well-structured points",["As many as possible","Only one word","Only repeat others"],"Quality and clarity beat quantity."),
+]),
+("phone", "Phone, Video & Digital Communication", [
+ q(B,"How should you answer a professional phone call?","Greet, say your name and speak clearly",["Say 'Who is this?'","Stay silent","Say 'Hey' only"],"Be polite and clear."),
+ q(B,"Before a video interview you should:","Test your camera, microphone and internet",["Start when the call begins","Use a noisy room","Wear nightwear"],"Technical problems cost marks."),
+ q(B,"Where should you look during a video call?","At the camera, as much as possible",["At your own image","At your phone","Away from the screen"],"It looks like eye contact."),
+ q(I,"Your internet fails during a video interview. What do you do?","Reconnect or call back quickly and apologise briefly",["Wait silently","Switch off the phone","Blame the interviewer"],"Stay calm and communicate."),
+ q(I,"Which is professional in a chat message to a mentor?","Clear greeting and a short, polite request",["Only emojis","All capital letters","No greeting at all"],"Chat is still professional communication."),
+ q(I,"What should you do before leaving a voicemail?","Plan a short message with your name, reason and number",["Ramble","Hang up","Shout"],"Keep it under 30 seconds."),
+ q(A,"Why mute your microphone in large meetings when not speaking?","Reduces noise for everyone",["It saves battery","It is not needed","It improves your camera"],"Unmute when you speak."),
+ q(A,"You cannot hear a speaker on a call. What is best?","Politely say so and ask them to repeat",["Pretend you heard","Hang up","Answer anyway"],"Clarity prevents mistakes."),
+ q(A,"Which background suits a video interview?","A tidy, quiet and well-lit space",["A busy market","A dark room","A moving vehicle"],"Remove distractions."),
+]),
+]
+SC["inter"] = [
+("lead", "Leadership & Initiative", [
+ q(B,"What is initiative?","Starting useful action without being told",["Waiting for orders","Taking credit","Avoiding work"],"Employers value people who take initiative."),
+ q(B,"A good leader:","Listens, guides and shares credit",["Orders only","Avoids decisions","Blames others"],"Leadership is service, not just authority."),
+ q(B,"What does 'delegating' mean?","Giving a task to someone suitable and trusting them",["Doing everything yourself","Avoiding work","Ignoring the team"],"Provide clear instructions and support."),
+ q(I,"Your team is unsure what to do. What does a leader do first?","Clarify the goal and next steps",["Panic","Wait","Blame"],"Clear direction reduces confusion."),
+ q(I,"How can a team member show leadership without a title?","By helping others and taking responsibility",["By giving orders","By staying quiet","By complaining"],"Leadership is behaviour."),
+ q(I,"A teammate makes a mistake. A good leader:","Helps fix it and learns from it",["Shouts publicly","Ignores it","Takes revenge"],"Respectful correction builds trust."),
+ q(A,"What is the difference between a manager and a leader?","A manager organises work; a leader also inspires people",["There is none","Leaders never manage","Managers never lead"],"Good people do both."),
+ q(A,"How do you motivate a tired team?","Recognise effort and set clear, achievable goals",["Shout","Cancel breaks","Ignore them"],"Appreciation works."),
+ q(A,"What is accountability for a leader?","Taking responsibility for results, good or bad",["Blaming the team","Avoiding decisions","Taking only credit"],"A leader owns outcomes."),
+]),
+("eq", "Emotional Intelligence", [
+ q(B,"What is emotional intelligence?","Understanding and managing your own and others' emotions",["Being very emotional","Hiding feelings","Having a high IQ"],"Self-awareness and empathy."),
+ q(B,"What is self-awareness?","Knowing your own feelings, strengths and weaknesses",["Thinking about others only","Ignoring feelings","Boasting"],"The first step to growth."),
+ q(B,"What is a healthy way to handle anger at work?","Pause, calm down and then speak",["Shout","Throw things","Gossip"],"Respond, don't react."),
+ q(I,"A colleague seems upset. What shows empathy?","Ask kindly if they want to talk",["Ignore them","Joke about it","Tell everyone"],"Offer support without pushing."),
+ q(I,"What is self-regulation?","Controlling your reactions and impulses",["Making rules for others","Being rigid","Avoiding people"],"Think before reacting."),
+ q(I,"Why is body language part of emotional intelligence?","It shows feelings that words may not",["It replaces words","It is never noticed","It is not important"],"Read and manage it."),
+ q(A,"You feel criticised and defensive. What is the best step?","Notice the feeling, breathe and ask for details",["Argue","Leave the room angrily","Gossip"],"Separate feelings from facts."),
+ q(A,"Which response shows empathy to a stressed teammate?","'That sounds hard. How can I help?'",["'Everyone has stress.'","'Just work harder.'","'Not my problem.'"],"Acknowledge, then offer help."),
+ q(A,"Why does emotional intelligence matter for teams?","It reduces conflict and builds trust",["It makes work easier only","It is not related","It replaces skills"],"Trusting teams perform better."),
+]),
+]
+SC["soft"] = [
+("career", "Career Planning & Networking", [
+ q(B,"What is a career goal?","A clear aim for the work you want to do",["A salary only","A company name only","A holiday plan"],"Goals guide learning."),
+ q(B,"What is networking?","Building helpful professional relationships",["Using the internet","Selling things","Chatting online only"],"Meet people, share, help."),
+ q(B,"Which platform is commonly used for professional profiles?","LinkedIn",["Snapchat","Pinterest","TikTok"],"Keep it professional and updated."),
+ q(I,"What is a good way to start networking as a student?","Attend events and talk to seniors and alumni",["Wait for jobs","Avoid people","Spam strangers"],"Be polite and curious."),
+ q(I,"What does a mentor do?","Guides you using their experience",["Does your work","Pays you","Chooses your job"],"Seek a mentor you trust."),
+ q(I,"Why set short-term and long-term goals?","Short steps lead to the larger aim",["It is a rule","It is not useful","It replaces work"],"Break goals down."),
+ q(A,"You want an internship. What is the most effective first step?","Build a small project and ask people with a clear message",["Wait","Complain","Apply blindly with no resume"],"Show proof of skill."),
+ q(A,"How should you follow up after meeting a professional?","Send a short thank-you message",["Forget","Ask for a job immediately","Send ten messages"],"Be respectful and brief."),
+ q(A,"Why keep learning new skills during a career?","Industries change quickly",["Rules never change","It is only for students","Learning stops at graduation"],"Lifelong learning."),
+]),
+("digital", "Digital Professionalism", [
+ q(B,"What should your professional email address look like?","Your name, like asha.sharma@...",["coolboy123@...","party_king@...","anything"],"It is the first impression."),
+ q(B,"What should you do with old social media posts before applying for jobs?","Review and remove anything unprofessional",["Nothing","Add more","Delete your accounts always"],"Recruiters search online."),
+ q(B,"What is a good profile photo for a professional profile?","A clear, simple and friendly photo",["A selfie with friends","A blurry photo","A cartoon only"],"Looks approachable and professional."),
+ q(I,"Why use privacy settings?","To control who sees your information",["To hide from everyone","To get more likes","To delete posts"],"Check them regularly."),
+ q(I,"What is phishing?","A fake message that tries to steal your information",["A fishing game","A type of email","A free offer"],"Do not click suspicious links."),
+ q(I,"How should you share your project online?","With a clear description and a link to the code",["With no details","As a screenshot only","Without your name"],"Show what you built and learned."),
+ q(A,"A stranger asks for your OTP. What do you do?","Never share it",["Share it","Share half","Ask for money"],"OTPs are secret."),
+ q(A,"Why use strong, different passwords?","One leaked password cannot open all accounts",["Easier to remember","Faster login","Required by phones"],"Use a password manager."),
+ q(A,"What is digital footprint?","The trail of information you leave online",["A computer virus","A shoe size","A website"],"Employers may find it."),
+]),
+]
+SC["intv"] = [
+("resume", "Resume & Cover Letter", [
+ q(B,"How long should a fresher's resume be?","One page",["Five pages","Ten pages","Half a line"],"Short and focused."),
+ q(B,"Which section should come first for a fresher?","Contact details, then education and projects",["Hobbies","Salary demand","Photos of friends"],"Show relevant information first."),
+ q(B,"What should a resume never contain?","False information",["Skills","Projects","Education"],"Lies can end an offer."),
+ q(I,"Which resume bullet is strongest?","'Built a quiz web app used by 60 students.'",["'Worked on a project.'","'Did some coding.'","'Team player.'"],"Action, detail and result."),
+ q(I,"Why tailor your resume to each job?","To highlight the skills that job needs",["To make it longer","To change your name","It is not needed"],"Match keywords honestly."),
+ q(I,"Which file format is safest to send a resume?","PDF",["A photo","A zipped folder","A screenshot"],"The layout stays the same everywhere."),
+ q(A,"What is the purpose of a cover letter?","To explain why you fit the role in your own words",["To repeat the resume","To list salary","To list friends"],"Keep it to one page."),
+ q(A,"How should you list projects?","Name, technologies, your role and the result",["Only the name","A long story","Only the date"],"Be ready to explain every line."),
+ q(A,"Why proofread your resume?","Mistakes suggest carelessness",["It makes it longer","Spellings do not matter","Fonts matter only"],"Ask a friend to check."),
+]),
+("online", "Online Tests & HR Round Etiquette", [
+ q(B,"What should you do before an online test?","Check your device, internet and instructions",["Start at the last minute","Skip the rules","Use a noisy place"],"Prepare a quiet space."),
+ q(B,"What does 'time management' mean in a timed test?","Spending time wisely across questions",["Answering only one","Guessing all","Staring at the clock"],"Skip and return to hard questions."),
+ q(B,"Is it acceptable to cheat in an online test?","No, it is dishonest and can end your chances",["Yes if no one sees","Yes for hard questions","Yes if friends help"],"Integrity matters."),
+ q(I,"You are stuck on a question in a timed test. What is best?","Move on and return if time allows",["Spend all the time on it","Leave the test","Guess randomly always"],"Secure easier marks first."),
+ q(I,"In the HR round, what is the best attitude?","Honest, positive and polite",["Overconfident","Silent","Rude"],"HR checks fit and values."),
+ q(I,"What should you do if the interviewer is late?","Wait patiently and stay professional",["Leave","Complain","Call repeatedly"],"Keep your calm."),
+ q(A,"You have another offer pending. How do you handle the HR question about it?","Be honest and say you are considering options respectfully",["Lie","Boast","Refuse to answer"],"Honesty, without pressure."),
+ q(A,"Why research the company culture before the HR round?","To show interest and check fit",["It is not important","To copy their website","To find gossip"],"Use the website and news."),
+ q(A,"What is a good way to end an HR interview?","Thank them and confirm next steps",["Leave without a word","Ask about leaves first","Ask them to decide now"],"A polite close leaves a good impression."),
+]),
+]

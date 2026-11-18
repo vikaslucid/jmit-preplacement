@@ -1,0 +1,14 @@
+[
+  {
+    "topicCode": "c",
+    "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiGmiGl_DOuRMJYG8tOVuapB",
+    "title": "Programming in C - complete playlist (Gate Smashers)",
+    "note": "Watch alongside the Beginner and Intermediate chapters, then try the level tests."
+  },
+  {
+    "topicCode": "sql",
+    "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y",
+    "title": "DBMS - complete playlist (Gate Smashers)",
+    "note": "Covers DBMS theory, SQL, joins and normalization. Pick the lectures that match each chapter."
+  }
+]
