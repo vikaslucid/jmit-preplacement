@@ -32,6 +32,8 @@ public class CohortService {
                             List<Topic> topics) { }
     private record Cached(long at, Computed value) { }
     private final java.util.concurrent.ConcurrentHashMap<String, Cached> cache = new java.util.concurrent.ConcurrentHashMap<>();
+    /** One lock object per cache key, so only one thread recomputes a given department at a time. */
+    private final java.util.concurrent.ConcurrentHashMap<String, Object> locks = new java.util.concurrent.ConcurrentHashMap<>();
 
     public CohortService(UserRepository users, TopicRepository topics, AttemptRepository attempts,
                          ReadinessCalculator calc,
@@ -85,8 +87,18 @@ public class CohortService {
             if (hit != null && nowMs - hit.at() < cacheMillis) {
                 comp = hit.value();
             } else {
-                comp = compute(students);
-                cache.put(key, new Cached(nowMs, comp));
+                // One request recomputes; the others that arrive while it works wait for its answer instead of
+                // all recomputing the same department at once (the stampede when a cached entry expires).
+                synchronized (locks.computeIfAbsent(key, k -> new Object())) {
+                    Cached again = cache.get(key);
+                    long checkedAt = System.currentTimeMillis();
+                    if (again != null && checkedAt - again.at() < cacheMillis) {
+                        comp = again.value();
+                    } else {
+                        comp = compute(students);
+                        cache.put(key, new Cached(System.currentTimeMillis(), comp));
+                    }
+                }
             }
         } else {
             comp = compute(students);

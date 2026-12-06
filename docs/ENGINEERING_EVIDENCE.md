@@ -44,16 +44,17 @@ Role names in the code differ from everyday use: `Role.HOD` is the **college adm
 | `backend/src/test/java/com/jmit/preplacement/SecurityNegativeTest.java` | Layers 1 and 3 with real data (two departments, two mentors in one of them, students, admin). 8 tests: invalid tokens, deleted/demoted accounts, another mentor's mentee, cross-department access, `?departmentId=` manipulation (JSON and CSV), privilege escalation, brute-force lockout, audit completeness. |
 | `backend/src/test/java/com/jmit/preplacement/LoadBenchmarkTest.java` | Repeatable load benchmark over real HTTP (embedded Tomcat). **Skipped unless `-Dbenchmark=true`**, so normal builds are unaffected. Writes `benchmark-results.json/.md` with the environment recorded. |
 | `docs/evidence/access-control-matrix.csv` / `.md` | The generated matrix from one run (92 endpoints × 5 callers). |
-| `docs/evidence/bench-200.*`, `bench-3000.*` | Benchmark output for 200 and 3,000 seeded students. |
+| `backend/src/test/java/com/jmit/preplacement/CohortSingleFlightTest.java` | Proves that when the cached department numbers expire and 8 requests arrive together, the expensive query runs once, not 8 times. Fails (8 instead of 1) if the lock is removed. |
+| `docs/evidence/bench-*.json` | Benchmark output (see section 5 for which file is which). |
 | `docs/ENGINEERING_EVIDENCE.md` | This file. |
 
-No production code was changed.
+One production change: `CohortService` now lets only one request recompute an expired department cache entry while the others wait (single-flight). Nothing else in production code was changed.
 
 ## 3. How to run
 
 ```
 cd backend
-mvn test                                   # all tests, including the matrix and negative tests (111 tests, 1 skipped = benchmark)
+mvn test                                   # all tests (112 tests, 1 skipped = the benchmark)
 mvn test -Dtest=AccessControlMatrixTest    # writes target/access-control-matrix.csv
 mvn test -Dtest=LoadBenchmarkTest -Dbenchmark=true -Dbenchmark.students=200 -Dbenchmark.runs=5 -Dbenchmark.requests=600
 ```
@@ -76,32 +77,45 @@ mvn test -Dtest=LoadBenchmarkTest -Dbenchmark=true -Dbenchmark.students=200 -Dbe
 ## 5. What the benchmark shows (observed in this run)
 
 Environment: 2 vCPU Intel Xeon 2.1 GHz sandbox, Linux, OpenJDK 21, 1.5 GB heap, **H2 in-memory**, the load generator running on the
-same 2 cores as the server. Five runs per level; the figures are medians across runs. Workload mix: 35% dashboard, 20% topic list,
-10% topic page, 15% quiz fetch + attempt submit (a write), 10% mentor cohort, 5% admin department view, 5% login.
-Zero errors in every run.
+same 2 cores as the server. Five runs per level; figures are medians across runs. Workload mix: 35% dashboard, 20% topic list,
+10% topic page, 15% quiz fetch + attempt submit (a write), 10% mentor cohort, 5% admin department view, 5% login. Zero errors in every run.
 
-| students | threads | throughput req/s (median, min–max) | p50 ms | p95 ms | p99 ms |
-|---|---|---|---|---|---|
-| 200 | 1 | 73 (57–77) | 4.1 | 87.9 | 129.6 |
-| 200 | 10 | 54 (46–62) | 17.3 | 784.5 | 4,236 |
-| 200 | 50 | 55 (49–76) | 142.0 | 5,202 | 10,616 |
-| 3,000 | 1 | 22 (18–26) | 5.3 | 89.5 | 865 |
-| 3,000 | 10 | 13 (10–20) | 26.6 | 5,210 | 20,386 |
-| 3,000 | 50 | 25 (21–49) | 153.5 | 5,370 | 13,310 |
+**Important: the department-view cache.** Production caches the whole-department numbers for 10 seconds (`app.cohort.cache-seconds=10`).
+The test profile turns the cache off (0). The first benchmark runs used the test default and so measured the uncached worst case.
+`-Dbenchmark.cache=10` runs the production setting. Both are reported; the cache setting is recorded in every result file.
 
-Per request kind (200 students, one thread): dashboard p50 4 ms, topic list 3 ms, quiz fetch 3 ms, attempt submit 8 ms,
-mentor cohort 14 ms, **admin department view 107 ms, login 83 ms**. With 10 threads the department view rises to a 2.3 s median
-and login to 0.44 s; with 3,000 students the single-thread department view is 778 ms (consistent with the 871 ms in the paper).
+| students | cache | threads | throughput req/s (median, min-max) | p50 ms | p95 ms | p99 ms |
+|---|---|---|---|---|---|---|
+| 200 | off | 1 | 87 (75-96) | 4.7 | 68.4 | 82.4 |
+| 200 | off | 10 | 74 (69-87) | 18.9 | 571 | 2,650 |
+| 200 | off | 50 | 77 (66-139) | 111.4 | 4,586 | 6,960 |
+| 200 | 10 s (production) | 1 | 121 (78-146) | 4.3 | 27.8 | 70.2 |
+| 200 | 10 s (production) | 10 | 216 (195-246) | 12.5 | 190.9 | 628 |
+| 200 | 10 s (production) | 50 | 179 (151-220) | 70.4 | 1,413 | 2,231 |
+| 3,000 | off | 10 | 13 (10-20) | 26.6 | 5,210 | 20,386 |
+| 3,000 | 10 s (production) | 1 | 83 (59-105) | 6.6 | 24.9 | 71.1 |
+| 3,000 | 10 s (production) | 10 | 165 (147-193) | 24.0 | 293 | 693 |
+| 3,000 | 10 s (production) | 50 | 146 (106-183) | 114.1 | 1,415 | 1,599 |
+
+(The 200-student cache-off rows are from the later repeat run; the first run of that setting, 73/54/55 req/s, is in
+`bench-200-cache0-run1.json`. Machine-to-machine and run-to-run variation here is about 15 to 20%, so differences smaller than that are noise.)
+
+**Department view (200 students, 10 threads).** Median 1,459 ms with the cache off, 7.5 ms with the production cache. At 3,000 students
+the throughput at 10 threads rises from 13 to 165 req/s with the cache and p99 falls from 20.4 s to 0.69 s.
+
+**Single-flight change.** With the cache on, a burst of requests right after an entry expires used to recompute the department view
+once per request. After the change the department view's p95 at 10 threads fell from 898 ms to 339 ms and at 50 threads from 1,933 ms to 917 ms
+(200 students). Overall throughput did not change beyond run-to-run noise (254 before, 216 after at 10 threads). Report it as a tail-latency
+improvement for the department view, not as a throughput gain. Files: `bench-200-cache10-before-singleflight.json` and `bench-200-cache10.json`.
+
+**What is still slow: login.** Each login costs about 65 ms of CPU for password hashing (deliberately slow), and queues under concurrency:
+median 0.5 s at 10 threads and 1.4 to 1.8 s at 50. Student pages and the quiz round trip stay in single-digit to low tens of ms at 10 threads.
 
 **Reading these honestly.**
-- Ordinary student requests are cheap (single-digit ms). The two expensive operations are the **department-wide view**
-  (recomputes readiness for every student) and **login** (password hashing, deliberately slow). Under concurrency these queue on the CPU.
-- Throughput does not rise with more threads here: on 2 cores the CPU-bound operations dominate and tail latency grows sharply.
-  This is a **weakness to report**, not a pass. It is not evidence that the system supports 50 concurrent heavy users.
-- The load generator shares the CPU with the server, so absolute numbers are pessimistic; H2 is not MySQL, so they say nothing about
-  the production database. A run on separate machines with MySQL is still needed before any capacity claim.
-- The deployment this describes (about 200 students, mostly light use) is far from this synthetic worst case in which every request
-  is back-to-back with no think time.
+- The production cache already removes most of the department-view problem; the earlier uncached numbers described the worst case, not the deployed behaviour.
+- Throughput still stops rising with more threads on 2 cores, and the load generator shares those cores, so absolute numbers are pessimistic.
+- H2 is not MySQL, so none of this says anything about the production database. A run on separate machines with MySQL is still needed before any capacity claim.
+- This load is back-to-back with no think time, which is far from about 200 students using the platform casually.
 
 ## 6. Limits and what remains
 
@@ -111,5 +125,4 @@ and login to 0.44 s; with 3,000 students the single-thread department view is 77
   effectively), rate limiting beyond login, frontend tests, penetration testing.
 - Open issue found while reading the code: `/api/hod/**` is admitted for the department head by URL, and the comments in the code
   about the head being "look but not change" do not match the behaviour (the head creates mentors and notices). Align the comments or the rule.
-- Candidate fix suggested by the benchmark (not implemented): cache or incrementally maintain the department view; the existing
-  per-department cohort cache is the place to start.
+- Not done: a MySQL benchmark on separate machines; faster login (for example fewer logins through longer-lived refresh); caching the mentor view.

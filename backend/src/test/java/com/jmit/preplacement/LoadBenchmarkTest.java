@@ -46,11 +46,15 @@ import java.util.concurrent.atomic.AtomicInteger;
  * 5% login (password hashing). The numbers describe this machine and this database only; the default database
  * here is in-memory H2, so they say nothing about MySQL.
  *
+ * <p>Cache. The department-view cache is off in the test profile (0 s) and 10 s in production. Pass -Dbenchmark.cache=10
+ * to benchmark the production setting; the value is recorded in the output.
+ *
  * <p>Output: target/benchmark-results.json and target/benchmark-results.md.
  */
 @EnabledIfSystemProperty(named = "benchmark", matches = "true")
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-        properties = "spring.datasource.url=jdbc:h2:mem:loadbench;DB_CLOSE_DELAY=-1")
+        properties = {"spring.datasource.url=jdbc:h2:mem:loadbench;DB_CLOSE_DELAY=-1",
+                "app.cohort.cache-seconds=${benchmark.cache:0}"})
 @ActiveProfiles("test")
 class LoadBenchmarkTest {
 
@@ -278,6 +282,7 @@ class LoadBenchmarkTest {
         e.put("jvm", System.getProperty("java.vm.name") + " " + System.getProperty("java.version"));
         e.put("jvmMaxHeapMb", rt.maxMemory() / (1024 * 1024));
         e.put("database", "H2 in-memory (embedded)");
+        e.put("departmentViewCacheSeconds", System.getProperty("benchmark.cache", "0"));
         e.put("transport", "real HTTP over loopback, embedded Tomcat, JDK HttpClient");
         e.put("students", students);
         e.put("attemptsPerStudent", 72);
