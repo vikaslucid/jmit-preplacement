@@ -1,0 +1,25 @@
+# A throw-away MySQL for the benchmark. Run it on the SECOND machine (the database machine):
+#   set BENCH_DB_PASSWORD and BENCH_DB_ROOT_PASSWORD (any values you like, used only for this test), then
+#   docker compose -f tools/benchmark/mysql-bench-compose.yml up -d
+# When finished, remove it and its data:
+#   docker compose -f tools/benchmark/mysql-bench-compose.yml down -v
+#
+# It uses the same MySQL version and the same durability and isolation settings as the production docker-compose.yml,
+# so the benchmark is comparable. The database name contains "bench" on purpose: the benchmark test refuses any other name.
+# Port 3306 is published to the network, so use it only on a trusted LAN and stop it afterwards.
+services:
+  mysql-bench:
+    image: mysql:8.4
+    command: ["--innodb-flush-log-at-trx-commit=1", "--sync-binlog=1", "--transaction-isolation=REPEATABLE-READ"]
+    environment:
+      MYSQL_DATABASE: preplacement_bench
+      MYSQL_USER: bench
+      MYSQL_PASSWORD: ${BENCH_DB_PASSWORD:?set BENCH_DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${BENCH_DB_ROOT_PASSWORD:?set BENCH_DB_ROOT_PASSWORD}
+    ports:
+      - "3306:3306"
+    volumes:
+      - benchdata:/var/lib/mysql
+
+volumes:
+  benchdata:

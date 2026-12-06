@@ -46,6 +46,11 @@ import java.util.concurrent.atomic.AtomicInteger;
  * 5% login (password hashing). The numbers describe this machine and this database only; the default database
  * here is in-memory H2, so they say nothing about MySQL.
  *
+ * <p>MySQL. To benchmark MySQL instead of H2, pass -Dbenchmark.db.url=jdbc:mysql://HOST:3306/preplacement_bench
+ * -Dbenchmark.db.user=USER -Dbenchmark.db.password=PASSWORD (optionally -Dbenchmark.note="text"). The test profile
+ * recreates the schema ({@code ddl-auto=create-drop}), so the database must be a throw-away one whose name contains
+ * "bench"; anything else is refused before Spring starts. Steps: docs/MYSQL_BENCHMARK.md.
+ *
  * <p>Cache. The department-view cache is off in the test profile (0 s) and 10 s in production. Pass -Dbenchmark.cache=10
  * to benchmark the production setting; the value is recorded in the output.
  *
@@ -53,10 +58,21 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 @EnabledIfSystemProperty(named = "benchmark", matches = "true")
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-        properties = {"spring.datasource.url=jdbc:h2:mem:loadbench;DB_CLOSE_DELAY=-1",
+        properties = {"spring.datasource.url=${benchmark.db.url:jdbc:h2:mem:loadbench;DB_CLOSE_DELAY=-1}",
+                "spring.datasource.username=${benchmark.db.user:sa}",
+                "spring.datasource.password=${benchmark.db.password:}",
                 "app.cohort.cache-seconds=${benchmark.cache:0}"})
 @ActiveProfiles("test")
 class LoadBenchmarkTest {
+
+    // Runs when the class is loaded, before Spring starts and before it can create or drop any table.
+    static {
+        String externalDb = System.getProperty("benchmark.db.url");
+        if (externalDb != null && !externalDb.toLowerCase(Locale.ROOT).contains("bench")) {
+            throw new IllegalStateException("Refusing to run: the test profile recreates the schema (create-drop), "
+                    + "which would erase real tables. Use a throw-away database whose name contains 'bench'.");
+        }
+    }
 
     @LocalServerPort int port;
     @Autowired UserRepository users;
@@ -281,7 +297,9 @@ class LoadBenchmarkTest {
         e.put("cpuModel", cpuModel());
         e.put("jvm", System.getProperty("java.vm.name") + " " + System.getProperty("java.version"));
         e.put("jvmMaxHeapMb", rt.maxMemory() / (1024 * 1024));
-        e.put("database", "H2 in-memory (embedded)");
+        e.put("database", databaseDescription());
+        String note = System.getProperty("benchmark.note");
+        if (note != null && !note.isBlank()) e.put("note", note);
         e.put("departmentViewCacheSeconds", System.getProperty("benchmark.cache", "0"));
         e.put("transport", "real HTTP over loopback, embedded Tomcat, JDK HttpClient");
         e.put("students", students);
@@ -290,6 +308,19 @@ class LoadBenchmarkTest {
         e.put("requestsPerRun", requests);
         e.put("date", Instant.now().toString());
         return e;
+    }
+
+    /** Product, version and address of the database actually used (credentials and URL parameters are left out). */
+    private String databaseDescription() {
+        try (java.sql.Connection c = jdbc.getDataSource().getConnection()) {
+            java.sql.DatabaseMetaData md = c.getMetaData();
+            String url = md.getURL();
+            int q = url.indexOf('?');
+            if (q > 0) url = url.substring(0, q);
+            return md.getDatabaseProductName() + " " + md.getDatabaseProductVersion() + " at " + url;
+        } catch (Exception ex) {
+            return "unknown (" + ex.getMessage() + ")";
+        }
     }
 
     private static String cpuModel() {

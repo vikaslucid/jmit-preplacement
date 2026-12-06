@@ -1,0 +1,253 @@
+{
+  "environment" : {
+    "os" : "Windows 11 10.0 (amd64)",
+    "cpuCores" : 18,
+    "cpuModel" : "unknown",
+    "jvm" : "OpenJDK 64-Bit Server VM 17.0.19",
+    "jvmMaxHeapMb" : 3952,
+    "database" : "MySQL 8.0.34 at jdbc:mysql://192.168.1.6:3306/preplacement_bench",
+    "note" : "MySQL 8.0.34 on a second machine (desktop, wired); load generator on a laptop over Wi-Fi",
+    "departmentViewCacheSeconds" : "0",
+    "transport" : "real HTTP over loopback, embedded Tomcat, JDK HttpClient",
+    "students" : 200,
+    "attemptsPerStudent" : 72,
+    "runsPerLevel" : 5,
+    "requestsPerRun" : 600,
+    "date" : "2026-12-06T14:05:39.912870900Z"
+  },
+  "levels" : [ {
+    "threads" : 1,
+    "throughputReqPerSec" : {
+      "min" : 10.4,
+      "max" : 11.6,
+      "median" : 11.1
+    },
+    "p50Ms" : {
+      "min" : 84.5,
+      "max" : 90.0,
+      "median" : 88.3
+    },
+    "p95Ms" : {
+      "min" : 129.4,
+      "max" : 174.7,
+      "median" : 138.0
+    },
+    "p99Ms" : {
+      "min" : 177.8,
+      "max" : 272.7,
+      "median" : 184.1
+    },
+    "errorRate" : {
+      "min" : 0.0,
+      "max" : 0.0,
+      "median" : 0.0
+    },
+    "errorsByKindAndStatus" : { },
+    "byRequestKind" : {
+      "adminDeptView" : {
+        "p50Ms" : 164.1,
+        "p95Ms" : 222.2,
+        "p99Ms" : 298.6,
+        "count" : 144
+      },
+      "attemptSubmit" : {
+        "p50Ms" : 97.9,
+        "p95Ms" : 133.7,
+        "p99Ms" : 184.4,
+        "count" : 446
+      },
+      "dashboard" : {
+        "p50Ms" : 99.9,
+        "p95Ms" : 128.5,
+        "p99Ms" : 170.6,
+        "count" : 1063
+      },
+      "login" : {
+        "p50Ms" : 107.7,
+        "p95Ms" : 160.3,
+        "p99Ms" : 236.0,
+        "count" : 158
+      },
+      "mentorCohort" : {
+        "p50Ms" : 99.8,
+        "p95Ms" : 125.2,
+        "p99Ms" : 154.3,
+        "count" : 265
+      },
+      "quizFetch" : {
+        "p50Ms" : 45.3,
+        "p95Ms" : 67.3,
+        "p99Ms" : 113.6,
+        "count" : 446
+      },
+      "topicList" : {
+        "p50Ms" : 74.5,
+        "p95Ms" : 96.9,
+        "p99Ms" : 129.4,
+        "count" : 629
+      },
+      "topicPage" : {
+        "p50Ms" : 68.5,
+        "p95Ms" : 87.8,
+        "p99Ms" : 129.7,
+        "count" : 295
+      }
+    }
+  }, {
+    "threads" : 10,
+    "throughputReqPerSec" : {
+      "min" : 43.5,
+      "max" : 45.5,
+      "median" : 44.5
+    },
+    "p50Ms" : {
+      "min" : 174.7,
+      "max" : 192.7,
+      "median" : 175.9
+    },
+    "p95Ms" : {
+      "min" : 450.2,
+      "max" : 615.2,
+      "median" : 589.5
+    },
+    "p99Ms" : {
+      "min" : 655.5,
+      "max" : 841.7,
+      "median" : 780.9
+    },
+    "errorRate" : {
+      "min" : 0.0,
+      "max" : 0.0,
+      "median" : 0.0
+    },
+    "errorsByKindAndStatus" : { },
+    "byRequestKind" : {
+      "adminDeptView" : {
+        "p50Ms" : 249.0,
+        "p95Ms" : 357.9,
+        "p99Ms" : 407.2,
+        "count" : 177
+      },
+      "attemptSubmit" : {
+        "p50Ms" : 491.9,
+        "p95Ms" : 834.6,
+        "p99Ms" : 948.1,
+        "count" : 437
+      },
+      "dashboard" : {
+        "p50Ms" : 181.1,
+        "p95Ms" : 253.6,
+        "p99Ms" : 300.5,
+        "count" : 1013
+      },
+      "login" : {
+        "p50Ms" : 168.6,
+        "p95Ms" : 223.1,
+        "p99Ms" : 245.2,
+        "count" : 156
+      },
+      "mentorCohort" : {
+        "p50Ms" : 178.9,
+        "p95Ms" : 279.6,
+        "p99Ms" : 444.2,
+        "count" : 349
+      },
+      "quizFetch" : {
+        "p50Ms" : 134.9,
+        "p95Ms" : 198.1,
+        "p99Ms" : 235.7,
+        "count" : 437
+      },
+      "topicList" : {
+        "p50Ms" : 174.5,
+        "p95Ms" : 248.2,
+        "p99Ms" : 289.7,
+        "count" : 610
+      },
+      "topicPage" : {
+        "p50Ms" : 165.5,
+        "p95Ms" : 233.7,
+        "p99Ms" : 518.8,
+        "count" : 258
+      }
+    }
+  }, {
+    "threads" : 50,
+    "throughputReqPerSec" : {
+      "min" : 41.8,
+      "max" : 48.9,
+      "median" : 46.7
+    },
+    "p50Ms" : {
+      "min" : 767.8,
+      "max" : 812.4,
+      "median" : 801.2
+    },
+    "p95Ms" : {
+      "min" : 2437.7,
+      "max" : 3205.2,
+      "median" : 2703.3
+    },
+    "p99Ms" : {
+      "min" : 3248.8,
+      "max" : 4763.8,
+      "median" : 3522.6
+    },
+    "errorRate" : {
+      "min" : 0.0,
+      "max" : 0.0,
+      "median" : 0.0
+    },
+    "errorsByKindAndStatus" : { },
+    "byRequestKind" : {
+      "adminDeptView" : {
+        "p50Ms" : 820.9,
+        "p95Ms" : 1489.3,
+        "p99Ms" : 1952.8,
+        "count" : 133
+      },
+      "attemptSubmit" : {
+        "p50Ms" : 2508.5,
+        "p95Ms" : 3932.2,
+        "p99Ms" : 4929.8,
+        "count" : 440
+      },
+      "dashboard" : {
+        "p50Ms" : 728.4,
+        "p95Ms" : 1442.2,
+        "p99Ms" : 1878.5,
+        "count" : 1113
+      },
+      "login" : {
+        "p50Ms" : 941.0,
+        "p95Ms" : 1773.7,
+        "p99Ms" : 2456.4,
+        "count" : 174
+      },
+      "mentorCohort" : {
+        "p50Ms" : 773.0,
+        "p95Ms" : 1418.6,
+        "p99Ms" : 1932.2,
+        "count" : 298
+      },
+      "quizFetch" : {
+        "p50Ms" : 738.6,
+        "p95Ms" : 1477.5,
+        "p99Ms" : 2039.7,
+        "count" : 440
+      },
+      "topicList" : {
+        "p50Ms" : 711.9,
+        "p95Ms" : 1559.1,
+        "p99Ms" : 1852.8,
+        "count" : 570
+      },
+      "topicPage" : {
+        "p50Ms" : 729.3,
+        "p95Ms" : 1478.2,
+        "p99Ms" : 2257.2,
+        "count" : 272
+      }
+    }
+  } ]
+}
