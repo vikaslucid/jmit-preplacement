@@ -10,7 +10,9 @@ package com.jmit.preplacement.domain;
  * to the old values, and "ddl-auto=update" cannot widen the restriction, so storing a new value would break them.
  * (FACULTY is also the name screens show as "Mentor".)
  *
- * <p>VIEWER is the real head of department, who may look at everything the admin sees but change nothing.
+ * <p>VIEWER is the real head of department. A head sees everything the admin sees and, in addition to reading,
+ * may create mentors and post notices; it cannot do the admin-only actions (delete a department, move a person
+ * between departments, read the audit trail, create another head).
  * Like HOD it is never stored: it is a FACULTY row with the viewer flag, reported by User.effectiveRole().
  */
 public enum Role { STUDENT, FACULTY, HOD, VIEWER }
