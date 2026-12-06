@@ -328,7 +328,7 @@ Every account stores how much time the person has spent in the app, when they la
 | `domain/AuditEvent.java`, `repository/AuditEventRepository.java`, `service/AuditService.java` | The audit table and the one method (`record`) other services call. The actor is read from the logged-in user. Rows are never updated or deleted. |
 | `service/Mailer.java`, `config/MailConfig.java` | Interface plus a choice at startup: real SMTP when `MAIL_HOST` and `MAIL_FROM` are set, otherwise a log-only version. The app works either way. |
 | `domain/PasswordReset.java`, `repository/PasswordResetRepository.java`, `service/PasswordResetService.java` | Reset tokens: 32 random bytes, only the SHA-256 hash is stored, valid 30 minutes, single use, three requests per hour per user. The "forgot" endpoint always answers 204 so emails cannot be probed. |
-| `service/UserDataService.java`, `web/AccountController.java` | Consent (`POST /api/me/consent`), data export (`GET /api/me/export`), self-delete (`DELETE /api/me`, password required, students only). The HOD can also delete a student. When a new table references students, add it to `deleteStudent`. |
+| `service/UserDataService.java`, `web/AccountController.java` | Consent (`POST /api/me/consent`) and data export (`GET /api/me/export`). There is no student self-delete (`DELETE /api/me` was removed). Accounts are deleted only by the Admin, the HOD or the student's own mentor, and every removal is audited. When a new table references students, add it to `deleteStudent`. |
 | `web/AuthController.java`, `service/AuthService.java` | Added `/forgot`, `/reset`, `/refresh`; registration now needs consent; login does lockout and audit. |
 | `service/MentorService.java`, `FacultyController`, `HodController` | Staff password reset (mentor for own mentees, HOD for anyone but self) shows a temporary password once; audit endpoint `GET /api/hod/audit`; HOD delete. |
 | `domain/User.java` | New `consentAt`. Old databases get a safe default, so upgrades work in place (tested). |
@@ -341,7 +341,7 @@ Every account stores how much time the person has spent in the app, when they la
 | `pages/Privacy.jsx` | The privacy notice. The department should edit the wording and add a contact email. |
 | `pages/Audit.jsx` | HOD-only table of changes with a filter and paging. |
 | `pages/Login.jsx` | Consent checkbox on registration, "Forgot your password?" link. |
-| `pages/Account.jsx` | "Download my data" and, for students, "Delete my account". |
+| `pages/Account.jsx` | "Download my data" (students cannot delete their own account). |
 | `pages/Cohort.jsx`, `pages/Hod.jsx`, `components/TempPassword.jsx` | Reset-password buttons, HOD delete, reusable one-time password box. |
 | `App.jsx`, `useActivity.js`, `api.js`, `auth.jsx` | New routes, a consent screen for students who registered before v7, a session refresh about every 45 minutes while active. |
 
