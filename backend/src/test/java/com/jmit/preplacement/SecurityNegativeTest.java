@@ -272,6 +272,41 @@ class SecurityNegativeTest {
         });
     }
 
+    /**
+     * Added after the mutation check (docs/evidence/mutation-results.md): removing the "only the Admin resets a head's
+     * password" rule was not caught, because every earlier test put the two heads in different departments, where the
+     * department rule answers 404 before this rule is reached. Two heads in the SAME department reach it.
+     */
+    @Test
+    void aDepartmentHeadCannotResetAnotherHeadInTheSameDepartment() throws Exception {
+        JsonNode h2 = send("POST", "/api/hod/mentors", admin,
+                "{\"name\":\"Head A2\",\"email\":\"heada2@neg.local\",\"viewOnly\":true,\"departmentId\":" + deptA + "}");
+        long h2Id = h2.get("id").asLong();
+        String temp = h2.get("temporaryPassword").asText();
+
+        assertThat(status("POST", "/api/hod/users/" + h2Id + "/password-reset", headA, "{}")).isEqualTo(403);
+        // the refused request changed nothing: the original temporary password still works
+        assertThat(status("POST", "/api/auth/login", null, "{\"email\":\"heada2@neg.local\",\"password\":\"" + temp + "\"}")).isEqualTo(200);
+        // the Admin may reset a head's password
+        assertThat(status("POST", "/api/hod/users/" + h2Id + "/password-reset", admin, "{}")).isEqualTo(200);
+    }
+
+    /**
+     * Added after the mutation check: removing a mentee from the mentor's list was not tested for its audit line
+     * (the earlier audit tests covered deleting an account, not removing a mentee).
+     */
+    @Test
+    void removingAMenteeIsAudited() throws Exception {
+        JsonNode s = send("POST", "/api/faculty/mentees", mentorA,
+                "{\"name\":\"Removed\",\"email\":\"removed@neg.local\",\"batch\":\"B1\"}");
+        assertThat(status("DELETE", "/api/faculty/mentees/" + s.get("studentId").asLong(), mentorA, null)).isEqualTo(204);
+        JsonNode events = json.readTree(call("GET", "/api/hod/audit?action=mentee.remove", admin, null)
+                .getResponse().getContentAsString()).get("events");
+        assertThat(events.size()).as("mentee.remove audit lines").isGreaterThanOrEqualTo(1);
+        assertThat(events.get(0).get("action").asText()).isEqualTo("mentee.remove");
+        assertThat(events.get(0).get("actorEmail").asText()).isEqualTo("mentora@neg.local");
+    }
+
     private List<String> auditActions() throws Exception {
         JsonNode events = json.readTree(call("GET", "/api/hod/audit?size=200", admin, null).getResponse().getContentAsString()).get("events");
         List<String> out = new ArrayList<>();

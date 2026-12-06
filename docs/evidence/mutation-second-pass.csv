@@ -1,0 +1,5 @@
+id,layer,description,file,result,first_failing_tests,failing_test_count,seconds
+"O3","object rule","Mentor may remove any student (own-mentee check removed)","src/main/java/com/jmit/preplacement/service/MentorService.java","KILLED","ApiIntegrationTest.mentorsSeeOnlyTheirOwnMentees","1","53"
+"O9","object rule","Department head may reset another head's password","src/main/java/com/jmit/preplacement/service/MentorService.java","SURVIVED","","0","53"
+"O13","object rule","Department head may manage other heads","src/main/java/com/jmit/preplacement/service/MentorService.java","KILLED","ApiIntegrationTest.onlyAdminManagesHodsAndNobodyDeletesTheAdminOrThemselves","1","52"
+"D2","audit","Mentee removal no longer audited","src/main/java/com/jmit/preplacement/service/MentorService.java","SURVIVED","","0","53"

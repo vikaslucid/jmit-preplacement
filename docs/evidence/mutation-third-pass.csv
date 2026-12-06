@@ -1,0 +1,3 @@
+id,layer,description,file,result,first_failing_tests,failing_test_count,seconds
+"O9","object rule","Department head may reset another head's password","src/main/java/com/jmit/preplacement/service/MentorService.java","KILLED","SecurityNegativeTest.aDepartmentHeadCannotResetAnotherHeadInTheSameDepartment","1","34"
+"D2","audit","Mentee removal no longer audited","src/main/java/com/jmit/preplacement/service/MentorService.java","KILLED","SecurityNegativeTest.removingAMenteeIsAudited","1","36"
